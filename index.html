@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiếng Anh Lớp 6 – Thầy Du Gia Văn</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --c-bg-from: #eef2ff;
+      --c-bg-mid: #f5f0ff;
+      --c-bg-to: #fdf2f8;
+      --c-glass: rgba(255, 255, 255, 0.58);
+      --c-glass-border: rgba(255, 255, 255, 0.78);
+      --c-shadow: rgba(99, 82, 180, 0.10);
+      --c-accent: #6352b4;
+      --c-accent2: #e07b5a;
+      --c-success: #16a34a;
+      --c-danger: #dc2626;
+      --c-warning: #d97706;
+      --c-text: #1e1640;
+      --c-muted: #7a6fa8;
+      --c-card-hover: rgba(255, 255, 255, 0.82);
+      --radius: 20px;
+      --radius-sm: 13px;
+      --blur: 20px;
+      --transition: 0.32s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--c-text);
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--c-bg-from) 0%, var(--c-bg-mid) 50%, var(--c-bg-to) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(140, 110, 255, 0.20) 0%, transparent 70%);
+      top: -140px;
+      right: -100px;
+    }
+
+    body::after {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(255, 150, 100, 0.15) 0%, transparent 70%);
+      bottom: -120px;
+      left: -80px;
+    }
+
+    .glass {
+      background: var(--c-glass);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--c-glass-border);
+      box-shadow: 0 8px 36px var(--c-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    /* ── Page system: use position:fixed so pages stack, not scroll ── */
+    .page {
+      /* Quan trọng: Sử dụng fixed nhưng phải ẩn hoàn toàn khi không active */
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      /* Mặc định ẩn */
+      opacity: 0;
+      /* Mặc định trong suốt để bổ trợ cho animation */
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--c-bg, #fff);
+      /* Thêm nền để che các lớp phía sau */
+    }
+
+    .page.active {
+      display: block;
+      z-index: 10;
+      /* Đưa trang đang xem lên lớp trên cùng */
+      animation: fadeIn .42s ease forwards;
+    }
+
+    /* Giữ nguyên các keyframes của thầy */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ── Credit bar ── */
+    .credit-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35rem;
+      padding: .4rem 1rem;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.88);
+      font-size: .7rem;
+      color: var(--c-muted);
+      font-weight: 500;
+      letter-spacing: .02em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .credit-bar .credit-name {
+      font-weight: 700;
+      background: linear-gradient(90deg, #6352b4, #e07b5a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ══ LANDING ══ */
+    #page-landing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 2rem 3.8rem;
+      min-height: 100vh;
+    }
+
+    .landing-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(99, 82, 180, .13), rgba(224, 123, 90, .12));
+      border: 1px solid rgba(99, 82, 180, .24);
+      color: var(--c-accent);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem 1.1rem;
+      border-radius: 50px;
+      margin-bottom: 1.6rem;
+      animation: slideUp .5s ease .1s both;
+    }
+
+    .landing-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      background: linear-gradient(135deg, #2a1a7a 0%, #6352b4 45%, #e07b5a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideUp .5s ease .2s both;
+    }
+
+    .landing-subtitle {
+      margin-top: 1.1rem;
+      font-size: clamp(.92rem, 2.5vw, 1.1rem);
+      color: var(--c-muted);
+      font-weight: 400;
+      max-width: 440px;
+      line-height: 1.65;
+      animation: slideUp .5s ease .3s both;
+    }
+
+    .landing-features {
+      display: flex;
+      gap: .55rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.8rem;
+      animation: slideUp .5s ease .4s both;
+    }
+
+    .feature-chip {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      padding: .3rem .95rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--c-muted);
+    }
+
+    .btn-start {
+      margin-top: 2.4rem;
+      padding: 1rem 3rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #6352b4 0%, #4a2fa3 100%);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(99, 82, 180, .38), 0 2px 0 rgba(255, 255, 255, .15) inset;
+      transition: var(--transition);
+      animation: slideUp .5s ease .5s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-start::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .18), transparent);
+      border-radius: inherit;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(99, 82, 180, .45), 0 2px 0 rgba(255, 255, 255, .15) inset;
+    }
+
+    .btn-start:active {
+      transform: translateY(0);
+    }
+
+    /* ══ INNER PAGES ══ */
+    .inner-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.2rem 1.4rem 4.5rem;
+    }
+
+    .inner-wrap.narrow {
+      max-width: 580px;
+    }
+
+    .page-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--c-muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .85rem;
+      font-weight: 500;
+      padding: .4rem .2rem;
+      transition: var(--transition);
+    }
+
+    .btn-back:hover {
+      color: var(--c-accent);
+    }
+
+    .btn-back svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      font-weight: 700;
+      color: var(--c-text);
+      margin-bottom: .4rem;
+    }
+
+    .section-title span {
+      color: var(--c-accent);
+    }
+
+    .section-sub {
+      font-size: .88rem;
+      color: var(--c-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    /* ── Topic grid ── */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 1rem;
+    }
+
+    .topic-card {
+      border-radius: var(--radius-sm);
+      padding: 1.4rem 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99, 82, 180, .08), rgba(224, 123, 90, .05));
+      border-radius: inherit;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .topic-card:hover {
+      background: var(--c-card-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px var(--c-shadow);
+    }
+
+    .topic-card:hover::before {
+      opacity: 1;
+    }
+
+    .tc-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, rgba(99, 82, 180, .14), rgba(224, 123, 90, .10));
+      flex-shrink: 0;
+    }
+
+    .tc-name {
+      font-weight: 600;
+      font-size: .92rem;
+      color: var(--c-text);
+      line-height: 1.3;
+    }
+
+    .tc-count {
+      font-size: .73rem;
+      color: var(--c-muted);
+    }
+
+    .tc-arrow {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      opacity: 0;
+      color: var(--c-accent);
+      font-size: .85rem;
+      transition: var(--transition);
+      transform: translateX(-4px);
+    }
+
+    .topic-card:hover .tc-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── Detail card ── */
+    .detail-card {
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      animation: scaleIn .35s ease;
+    }
+
+    .detail-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(99, 82, 180, .15), rgba(224, 123, 90, .12));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .dtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--c-text);
+      margin-bottom: 1rem;
+    }
+
+    .theory-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: .55rem;
+    }
+
+    .theory-box {
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.3rem;
+      background: linear-gradient(135deg, rgba(99, 82, 180, .09), rgba(99, 82, 180, .04));
+      border: 1px solid rgba(99, 82, 180, .18);
+      font-size: .88rem;
+      line-height: 1.75;
+      color: var(--c-text);
+      margin-bottom: 1.6rem;
+    }
+
+    .theory-box strong {
+      color: var(--c-accent);
+    }
+
+    .action-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+    }
+
+    .btn-action {
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .35rem;
+      transition: var(--transition);
+    }
+
+    .btn-action .ai {
+      font-size: 1.6rem;
+    }
+
+    .btn-action-out {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--c-accent);
+      border: 1.5px solid rgba(99, 82, 180, .28);
+    }
+
+    .btn-action-out:hover {
+      background: rgba(99, 82, 180, .08);
+      border-color: var(--c-accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-action-pri {
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(99, 82, 180, .32);
+    }
+
+    .btn-action-pri:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(99, 82, 180, .40);
+    }
+
+    /* ── Setup ── */
+    .setup-label {
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      margin-bottom: .8rem;
+    }
+
+    .choice-row {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.6rem;
+    }
+
+    .choice-btn {
+      flex: 1;
+      min-width: 70px;
+      padding: .7rem .5rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(99, 82, 180, .22);
+      background: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      color: var(--c-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .2rem;
+      transition: var(--transition);
+    }
+
+    .choice-btn:hover {
+      background: rgba(99, 82, 180, .07);
+      color: var(--c-accent);
+      border-color: rgba(99, 82, 180, .4);
+    }
+
+    .choice-btn.sel {
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(99, 82, 180, .30);
+    }
+
+    .btn-go {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(99, 82, 180, .34);
+      transition: var(--transition);
+    }
+
+    .btn-go:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(99, 82, 180, .42);
+    }
+
+    /* ── Exercise ── */
+    .ex-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: var(--radius-sm);
+      padding: .7rem 1.1rem;
+      margin-bottom: 1rem;
+      font-size: .83rem;
+      font-weight: 600;
+    }
+
+    .ex-topic-lbl {
+      color: var(--c-accent);
+    }
+
+    .ex-prog-lbl {
+      color: var(--c-muted);
+    }
+
+    .prog-track {
+      height: 6px;
+      border-radius: 50px;
+      background: rgba(99, 82, 180, .12);
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #6352b4, #e07b5a);
+      transition: width .5s ease;
+    }
+
+    .q-card {
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      animation: scaleIn .3s ease;
+    }
+
+    .q-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      background: rgba(99, 82, 180, .10);
+      padding: .28rem .75rem;
+      border-radius: 50px;
+      margin-bottom: 1.1rem;
+    }
+
+    .diff-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      font-size: .68rem;
+      font-weight: 600;
+      color: var(--c-muted);
+      background: rgba(0, 0, 0, .05);
+      padding: .28rem .65rem;
+      border-radius: 50px;
+      margin-bottom: 1.1rem;
+      margin-left: .4rem;
+    }
+
+    .q-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--c-text);
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+
+    .mc-options {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1.5px solid rgba(99, 82, 180, .18);
+      border-radius: var(--radius-sm);
+      padding: .85rem 1.1rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: .93rem;
+      color: var(--c-text);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: rgba(99, 82, 180, .09);
+      border-color: rgba(99, 82, 180, .38);
+    }
+
+    .opt-btn.sel {
+      background: rgba(99, 82, 180, .13);
+      border-color: var(--c-accent);
+      color: var(--c-accent);
+      font-weight: 600;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(99, 82, 180, .10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--c-accent);
+      flex-shrink: 0;
+    }
+
+    .opt-btn.sel .opt-letter {
+      background: var(--c-accent);
+      color: #fff;
+    }
+
+    .fill-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(99, 82, 180, .22);
+      border-radius: var(--radius-sm);
+      padding: .85rem 1.1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .97rem;
+      font-weight: 500;
+      color: var(--c-text);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .fill-input:focus {
+      border-color: var(--c-accent);
+      box-shadow: 0 0 0 3px rgba(99, 82, 180, .12);
+    }
+
+    .fill-input:disabled {
+      opacity: .65;
+    }
+
+    .ec-sentence {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--c-text);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(99, 82, 180, .15);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .err-word {
+      background: rgba(220, 38, 38, .10);
+      color: #dc2626;
+      border-radius: 5px;
+      padding: 1px 5px;
+      text-decoration: underline;
+      text-decoration-color: rgba(220, 38, 38, .5);
+      font-style: italic;
+    }
+
+    .reorder-hint {
+      font-size: .8rem;
+      color: var(--c-muted);
+      margin-bottom: .75rem;
+    }
+
+    .drop-zone {
+      min-height: 54px;
+      border: 1.5px dashed rgba(99, 82, 180, .30);
+      border-radius: var(--radius-sm);
+      background: rgba(99, 82, 180, .04);
+      padding: .75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+
+    .drop-zone:hover {
+      border-color: rgba(99, 82, 180, .5);
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: .38rem .85rem;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(99, 82, 180, .22);
+      color: var(--c-accent);
+      font-weight: 600;
+      font-size: .85rem;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+    }
+
+    .word-chip:hover {
+      background: rgba(99, 82, 180, .10);
+      border-color: var(--c-accent);
+    }
+
+    .word-chip.used {
+      opacity: .28;
+      cursor: not-allowed;
+    }
+
+    .placed-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .35rem .82rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      font-weight: 600;
+      font-size: .82rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .placed-chip:hover {
+      opacity: .8;
+    }
+
+    .placed-chip .rem {
+      font-size: .7rem;
+      opacity: .7;
+    }
+
+    .ex-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: .65rem;
+      margin-top: 1.2rem;
+    }
+
+    .btn-check {
+      padding: .7rem 1.8rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 82, 180, .30);
+      transition: var(--transition);
+    }
+
+    .btn-check:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(99, 82, 180, .38);
+    }
+
+    .btn-nxt {
+      padding: .7rem 1.8rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, .28);
+      transition: var(--transition);
+      display: none;
+    }
+
+    .btn-nxt:hover {
+      transform: translateY(-1px);
+    }
+
+    .feedback-wrap {
+      margin-top: 1rem;
+      animation: slideUp .3s ease;
+    }
+
+    .fb-correct {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      background: linear-gradient(135deg, rgba(22, 163, 74, .10), rgba(22, 163, 74, .05));
+      border: 1.5px solid rgba(22, 163, 74, .28);
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+    }
+
+    .fb-wrong {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      background: linear-gradient(135deg, rgba(220, 38, 38, .09), rgba(220, 38, 38, .04));
+      border: 1.5px solid rgba(220, 38, 38, .22);
+    }
+
+    .fb-title {
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .fb-ans {
+      font-size: .83rem;
+      color: var(--c-muted);
+      margin-top: .25rem;
+    }
+
+    .fb-ans strong {
+      color: var(--c-text);
+    }
+
+    .lesson-box {
+      border-radius: var(--radius-sm);
+      padding: .9rem 1.1rem;
+      background: linear-gradient(135deg, rgba(217, 119, 6, .10), rgba(245, 158, 11, .06));
+      border: 1px solid rgba(217, 119, 6, .25);
+      margin-top: .8rem;
+      display: flex;
+      gap: .6rem;
+      align-items: flex-start;
+    }
+
+    .li {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+
+    .lb {
+      font-size: .83rem;
+      color: var(--c-text);
+      line-height: 1.6;
+    }
+
+    .ll {
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    /* ── Result ── */
+    .result-hero {
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .score-ring {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .score-ring svg {
+      transform: rotate(-90deg);
+    }
+
+    .score-ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, .06);
+    }
+
+    .score-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score-pct {
+      font-size: .72rem;
+      color: var(--c-muted);
+      font-weight: 500;
+      margin-top: .15rem;
+    }
+
+    .result-msg {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+
+    .result-sub {
+      font-size: .86rem;
+      color: var(--c-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .7rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .stat-box {
+      border-radius: var(--radius-sm);
+      padding: .85rem .6rem;
+      background: rgba(255, 255, 255, 0.55);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: .7rem;
+      color: var(--c-muted);
+      font-weight: 500;
+      margin-top: .15rem;
+    }
+
+    .result-btns {
+      display: flex;
+      gap: .75rem;
+    }
+
+    .result-btns>* {
+      flex: 1;
+    }
+
+    .btn-again {
+      padding: .8rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6352b4, #4a2fa3);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(99, 82, 180, .30);
+      transition: var(--transition);
+    }
+
+    .btn-again:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-other {
+      padding: .8rem;
+      border: 1.5px solid rgba(99, 82, 180, .28);
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--c-accent);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-other:hover {
+      background: rgba(99, 82, 180, .08);
+    }
+
+    .detail-section {
+      border-radius: var(--radius);
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .det-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    .detail-item {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      margin-bottom: .7rem;
+      border: 1.5px solid transparent;
+    }
+
+    .detail-item.ci {
+      background: rgba(22, 163, 74, .07);
+      border-color: rgba(22, 163, 74, .22);
+    }
+
+    .detail-item.wi {
+      background: rgba(220, 38, 38, .06);
+      border-color: rgba(220, 38, 38, .18);
+    }
+
+    .di-head {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      margin-bottom: .5rem;
+    }
+
+    .di-badge {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .2rem .6rem;
+      border-radius: 50px;
+    }
+
+    .di-badge.c {
+      background: rgba(22, 163, 74, .14);
+      color: var(--c-success);
+    }
+
+    .di-badge.w {
+      background: rgba(220, 38, 38, .12);
+      color: var(--c-danger);
+    }
+
+    .di-type {
+      font-size: .65rem;
+      color: var(--c-muted);
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .di-num {
+      font-size: .72rem;
+      color: var(--c-muted);
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    .di-q {
+      font-size: .9rem;
+      color: var(--c-text);
+      font-weight: 500;
+      margin-bottom: .4rem;
+    }
+
+    .di-ans {
+      font-size: .82rem;
+      color: var(--c-muted);
+    }
+
+    .di-ans strong {
+      color: var(--c-text);
+    }
+
+    /* ══ STUDENT NAME INPUT (trên trang landing) ══ */
+    .student-name-box {
+      margin-top: 2rem;
+      width: 100%;
+      max-width: 380px;
+      animation: slideUp .5s ease .45s both;
+    }
+
+    .student-name-label {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      margin-bottom: .55rem;
+      display: block;
+      text-align: left;
+    }
+
+    .student-name-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .student-name-wrap .name-icon {
+      position: absolute;
+      left: 1rem;
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .student-name-input {
+      width: 100%;
+      padding: .85rem 1rem .85rem 2.8rem;
+      border-radius: 50px;
+      border: 1.5px solid rgba(99, 82, 180, .25);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--c-text);
+      outline: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 18px rgba(99, 82, 180, .10);
+    }
+
+    .student-name-input:focus {
+      border-color: var(--c-accent);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 24px rgba(99, 82, 180, .22);
+    }
+
+    .student-name-input::placeholder {
+      color: #bbb;
+      font-weight: 400;
+    }
+
+    /* Nút Xem lịch sử */
+    .btn-history {
+      margin-top: .85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid rgba(99, 82, 180, .22);
+      border-radius: 50px;
+      padding: .55rem 1.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--c-accent);
+      cursor: pointer;
+      transition: var(--transition);
+      animation: slideUp .5s ease .65s both;
+    }
+
+    .btn-history:hover {
+      background: rgba(99, 82, 180, .09);
+      border-color: var(--c-accent);
+      transform: translateY(-1px);
+    }
+
+    /* ══ MODAL LỊCH SỬ ══ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(30, 22, 64, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius);
+      padding: 2rem 1.8rem;
+      max-width: 520px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 72px rgba(99, 82, 180, .22);
+      border: 1px solid rgba(255, 255, 255, .9);
+      position: relative;
+      animation: scaleIn .3s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(99, 82, 180, .10);
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--c-muted);
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: rgba(99, 82, 180, .18);
+      color: var(--c-accent);
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--c-text);
+      margin-bottom: 1.2rem;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      padding: .9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(99, 82, 180, .06);
+      border: 1px solid rgba(99, 82, 180, .12);
+      margin-bottom: .65rem;
+      transition: var(--transition);
+    }
+
+    .history-item:hover {
+      background: rgba(99, 82, 180, .10);
+    }
+
+    .history-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .history-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history-name {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--c-accent);
+      margin-bottom: .15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-lesson {
+      font-size: .78rem;
+      color: var(--c-text);
+      font-weight: 500;
+      margin-bottom: .15rem;
+    }
+
+    .history-date {
+      font-size: .7rem;
+      color: var(--c-muted);
+    }
+
+    .history-score {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 2rem;
+      color: var(--c-muted);
+      font-size: .88rem;
+    }
+
+    .btn-clear-history {
+      width: 100%;
+      margin-top: 1rem;
+      padding: .7rem;
+      border: 1.5px solid rgba(220, 38, 38, .25);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--c-danger);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-clear-history:hover {
+      background: rgba(220, 38, 38, .07);
+    }
+
+    /* ══ SUBMIT TO SHEETS (trong trang result) ══ */
+    .sheets-box {
+      border-radius: var(--radius);
+      padding: 1.6rem 1.8rem;
+      background: linear-gradient(135deg, rgba(99, 82, 180, .08), rgba(224, 123, 90, .06));
+      border: 1.5px solid rgba(99, 82, 180, .18);
+      margin-bottom: 1rem;
+    }
+
+    .sheets-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--c-text);
+      margin-bottom: .35rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .sheets-sub {
+      font-size: .82rem;
+      color: var(--c-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .btn-submit-sheets {
+      width: 100%;
+      padding: .9rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, .30);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+    }
+
+    .btn-submit-sheets:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(22, 163, 74, .38);
+    }
+
+    .btn-submit-sheets:disabled {
+      opacity: .7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .sheets-status {
+      margin-top: .75rem;
+      padding: .7rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: .83rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .sheets-status.loading {
+      display: block;
+      background: rgba(99, 82, 180, .10);
+      color: var(--c-accent);
+    }
+
+    .sheets-status.success {
+      display: block;
+      background: rgba(22, 163, 74, .10);
+      color: var(--c-success);
+    }
+
+    .sheets-status.error {
+      display: block;
+      background: rgba(220, 38, 38, .08);
+      color: var(--c-danger);
+    }
+
+    /* ── Learn page ── */
+    .learn-card {
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      animation: scaleIn .3s ease;
+    }
+
+    .level-heading {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      border-bottom: 1px solid rgba(99, 82, 180, .12);
+      padding-bottom: .55rem;
+      margin: 1.4rem 0 .9rem;
+    }
+
+    .learn-eg {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      margin-bottom: .65rem;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(99, 82, 180, .12);
+    }
+
+    .learn-eg-type {
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: .3rem;
+    }
+
+    .learn-eg-q {
+      font-size: .9rem;
+      color: var(--c-text);
+      font-weight: 500;
+      margin-bottom: .3rem;
+    }
+
+    .learn-eg-a {
+      font-size: .82rem;
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 580px) {
+      .inner-wrap {
+        padding: 1.5rem .9rem 4.5rem;
+      }
+
+      .topic-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .q-card {
+        padding: 1.3rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── CREDIT BAR ── -->
+  <div class="credit-bar">
+    <span>✦ Coded &amp; Designed by</span>
+    <span class="credit-name">DuGiaVăn</span>
+    <span>✦</span>
+  </div>
+
+  <!-- ══════════ MODAL LỊCH SỬ ══════════ -->
+  <div class="modal-overlay" id="history-modal" onclick="closeHistoryModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeHistoryModal()">✕</button>
+      <div class="modal-title">📋 Lịch sử làm bài</div>
+      <!-- Ô tìm kiếm theo tên học sinh -->
+      <div style="position:relative;margin-bottom:1rem;">
+        <span
+          style="position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:1rem;pointer-events:none;">🔍</span>
+        <input type="text" id="history-search" placeholder="Tìm theo tên học sinh..."
+          oninput="filterHistoryByName(this.value)" style="width:100%;padding:.65rem 1rem .65rem 2.5rem;border-radius:50px;border:1.5px solid rgba(99,82,180,.22);
+                 background:rgba(255,255,255,.75);font-family:'DM Sans',sans-serif;font-size:.88rem;
+                 color:var(--c-text);outline:none;transition:var(--transition);"
+          onfocus="this.style.borderColor='var(--c-accent)';this.style.boxShadow='0 0 0 3px rgba(99,82,180,.12)'"
+          onblur="this.style.borderColor='rgba(99,82,180,.22)';this.style.boxShadow='none'" />
+      </div>
+      <div id="history-list">
+        <!-- Được render bằng JS -->
+      </div>
+      <button class="btn-clear-history" onclick="clearHistory()">🗑️ Xóa lịch sử cục bộ</button>
+    </div>
+  </div>
+
+  <!-- ══════════ LANDING ══════════ -->
+  <div id="page-landing" class="page active">
+    <div class="landing-badge">📚 Tiếng Anh Lớp 6 · Global Success HK2</div>
+    <h1 class="landing-title">Đề thi tiếng Anh<br />lớp 6 của thầy<br />Du Gia Văn</h1>
+    <p class="landing-subtitle">Ôn tập toàn bộ ngữ pháp Học Kỳ 2 — chọn chủ đề, luyện tập và xem giải thích chi tiết cho
+      từng câu.</p>
+    <div class="landing-features">
+      <span class="feature-chip">✅ 12 Chủ đề</span>
+      <span class="feature-chip">🎯 4 Dạng bài</span>
+      <span class="feature-chip">⭐ 3 Cấp độ</span>
+      <span class="feature-chip">📘 Giải thích chi tiết</span>
+    </div>
+
+    <!-- ── Ô nhập tên học sinh ── -->
+    <div class="student-name-box">
+      <label class="student-name-label" for="student-name-input">👤 Tên học sinh</label>
+      <div class="student-name-wrap">
+        <span class="name-icon">✏️</span>
+        <input type="text" id="student-name-input" class="student-name-input" placeholder="Nhập tên của bạn vào đây..."
+          maxlength="50" autocomplete="off" />
+      </div>
+    </div>
+
+    <div
+      style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation: slideUp .5s ease .6s both;margin-top:1.8rem;">
+      <button class="btn-start" onclick="goToTopics()">Khám Phá →</button>
+      <button class="btn-start"
+        style="background:linear-gradient(135deg,#e07b5a 0%,#c05a3a 100%);box-shadow:0 8px 28px rgba(224,123,90,.38);"
+        onclick="goToExam()">🎓 Thi →</button>
+    </div>
+
+    <!-- Nút xem lịch sử -->
+    <button class="btn-history" onclick="openHistoryModal()">
+      📋 Xem lịch sử làm bài
+    </button>
+  </div>
+
+  <!-- ══════════ TOPICS ══════════ -->
+  <div id="page-topics" class="page">
+    <div class="inner-wrap">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('landing')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Trang chủ
+        </button>
+      </div>
+      <div class="section-title">Chọn <span>Chủ Đề</span></div>
+      <div class="section-sub">12 chủ đề ngữ pháp &amp; kỹ năng theo chương trình Global Success HK2</div>
+      <div class="topic-grid" id="topic-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ TOPIC DETAIL ══════════ -->
+  <div id="page-topic-detail" class="page">
+    <div class="inner-wrap narrow">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('topics')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Danh sách chủ đề
+        </button>
+      </div>
+      <div class="detail-card glass" id="detail-card"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ LEARN ══════════ -->
+  <div id="page-learn" class="page">
+    <div class="inner-wrap narrow">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('topic-detail')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Quay lại
+        </button>
+      </div>
+      <div id="learn-content"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ SETUP ══════════ -->
+  <div id="page-setup" class="page">
+    <div class="inner-wrap narrow">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('topic-detail')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Quay lại
+        </button>
+      </div>
+      <div class="glass" style="border-radius:var(--radius);padding:2rem 2rem 2.2rem;">
+        <div class="section-title" style="font-size:1.5rem;margin-bottom:.25rem;">Thiết lập <span>bài thi</span></div>
+        <div class="section-sub" style="margin-bottom:1.6rem;">Chọn độ khó và số câu hỏi</div>
+        <div class="setup-label">Độ khó</div>
+        <div class="choice-row">
+          <button class="choice-btn" id="btn-easy" onclick="selectDiff('easy')"><span>🟢</span>Dễ</button>
+          <button class="choice-btn" id="btn-medium" onclick="selectDiff('medium')"><span>🟡</span>Trung bình</button>
+          <button class="choice-btn" id="btn-hard" onclick="selectDiff('hard')"><span>🔴</span>Khó</button>
+        </div>
+        <div class="setup-label">Số câu hỏi</div>
+        <div class="choice-row">
+          <button class="choice-btn" id="btn-5" onclick="selectCount(5)">5</button>
+          <button class="choice-btn" id="btn-10" onclick="selectCount(10)">10</button>
+          <button class="choice-btn" id="btn-15" onclick="selectCount(15)">15</button>
+          <button class="choice-btn" id="btn-20" onclick="selectCount(20)">20</button>
+        </div>
+        <button class="btn-go" onclick="startExercise()">Bắt đầu! 🎯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ EXERCISE ══════════ -->
+  <div id="page-exercise" class="page">
+    <div class="inner-wrap narrow">
+      <div class="ex-topbar glass">
+        <span class="ex-topic-lbl" id="ex-topic-lbl"></span>
+        <span class="ex-prog-lbl" id="ex-prog-lbl"></span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+      <div class="q-card glass" id="q-container"></div>
+      <div class="ex-btns">
+        <button class="btn-check" id="btn-submit" onclick="submitAnswer()">Kiểm tra ✅</button>
+        <button class="btn-nxt" id="btn-next" onclick="nextQuestion()">Tiếp theo →</button>
+      </div>
+      <div id="feedback-box"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ EXAM SELECT ══════════ -->
+  <div id="page-exam-select" class="page">
+    <div class="inner-wrap" style="max-width:680px;">
+      <div class="page-nav">
+        <button class="btn-back" onclick="showPage('landing')">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg> Trang chủ
+        </button>
+      </div>
+      <div class="glass" style="border-radius:var(--radius);padding:2rem 2rem 2.2rem;">
+        <div style="font-size:2rem;margin-bottom:.3rem;">🎓</div>
+        <div class="section-title" style="font-size:1.5rem;margin-bottom:.25rem;">Bài <span>Kiểm Tra</span> Tổng Hợp
+        </div>
+        <div class="section-sub" style="margin-bottom:1.6rem;">Chọn điểm ngữ pháp muốn thi, độ khó và số câu</div>
+
+        <div class="setup-label">Chọn điểm ngữ pháp <span
+            style="font-weight:400;text-transform:none;font-size:.75rem;color:var(--c-accent);">(có thể chọn
+            nhiều)</span></div>
+        <div id="exam-topic-grid"
+          style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem;margin-bottom:1.6rem;">
+        </div>
+
+        <div class="setup-label">Độ khó</div>
+        <div class="choice-row">
+          <button class="choice-btn" id="ebtn-easy" onclick="examSelectDiff('easy')"><span>🟢</span>Dễ</button>
+          <button class="choice-btn" id="ebtn-medium" onclick="examSelectDiff('medium')"><span>🟡</span>Trung
+            bình</button>
+          <button class="choice-btn" id="ebtn-hard" onclick="examSelectDiff('hard')"><span>🔴</span>Khó</button>
+          <button class="choice-btn" id="ebtn-all" onclick="examSelectDiff('all')"><span>🌈</span>Tất cả</button>
+        </div>
+
+        <div class="setup-label">Số câu hỏi</div>
+        <div class="choice-row">
+          <button class="choice-btn" id="ebtn-5" onclick="examSelectCount(5)">5</button>
+          <button class="choice-btn" id="ebtn-10" onclick="examSelectCount(10)">10</button>
+          <button class="choice-btn" id="ebtn-15" onclick="examSelectCount(15)">15</button>
+          <button class="choice-btn" id="ebtn-20" onclick="examSelectCount(20)">20</button>
+          <button class="choice-btn" id="ebtn-30" onclick="examSelectCount(30)">30</button>
+        </div>
+
+        <button class="btn-go" onclick="startExam()"
+          style="background:linear-gradient(135deg,#e07b5a,#c05a3a);box-shadow:0 6px 22px rgba(224,123,90,.34);">Bắt đầu
+          thi! 🎓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ RESULT ══════════ -->
+  <div id="page-result" class="page">
+    <div class="inner-wrap narrow">
+      <!-- Khung nộp bài lên Google Sheets -->
+      <div class="sheets-box" id="sheets-submit-box">
+        <div class="sheets-title">📊 Nộp bài cho thầy</div>
+        <div class="sheets-sub" id="sheets-student-label">Gửi kết quả của bạn lên Google Sheets để thầy theo dõi tiến
+          độ.</div>
+        <button class="btn-submit-sheets" id="btn-send-sheets" onclick="sendDataToSheets()">
+          📤 Nộp bài lên Google Sheets
+        </button>
+        <div class="sheets-status" id="sheets-status"></div>
+      </div>
+      <div id="result-content"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ═══════════════════════════════════════════════
+       DATABASE
+    ═══════════════════════════════════════════════ */
+    const DATABASE = {
+      listening: {
+        title: "Kỹ năng Nghe", icon: "🎧",
+        theory: `<strong>1. Đọc câu hỏi trước:</strong> Xác định thông tin cần tìm.<br><strong>2. Nghe lần 1:</strong> Nắm ý chính, bối cảnh.<br><strong>3. Nghe lần 2:</strong> Tìm thông tin chi tiết.<br><strong>4. Chú ý từ khóa:</strong> Tên người, địa điểm, số, thời gian.<br><strong>Dạng bài:</strong> True/False, Multiple choice, Fill in blank, Matching.`,
+        levels: {
+          easy: [
+            // script = đoạn hội thoại sẽ được đọc to (TTS), học sinh KHÔNG thấy trên màn hình
+            // q     = câu hỏi hiển thị cho học sinh
+            { type: "multiple_choice", script: "I really enjoy swimming and reading.", q: "What are her hobbies?", options: ["cooking and reading", "swimming and reading", "swimming and writing"], a: "swimming and reading", lesson: "Chiến lược nghe: nghe các danh từ/động từ chính. 'Swimming and reading' là hai sở thích được đề cập." },
+            { type: "multiple_choice", script: "The museum opens at 9 am and closes at 5 pm.", q: "When does the museum close?", options: ["5 pm", "9 pm", "9 am"], a: "5 pm", lesson: "Nghe chi tiết số: 'closes at 5 pm' → đóng cửa lúc 5 giờ chiều." },
+            { type: "multiple_choice", script: "It will be sunny tomorrow but cloudy on Sunday.", q: "What is the weather on Sunday?", options: ["sunny", "rainy", "cloudy"], a: "cloudy", lesson: "Nghe từ chỉ thời gian để phân biệt thời tiết từng ngày: tomorrow vs Sunday." },
+            { type: "fill_blank", script: "Where are you from? I am from Hue.", q: "Where is she from? → She is from ___ .", a: "Hue", lesson: "Nghe tên riêng tập trung vào chữ hoa. 'Where are you from?' → địa điểm." },
+            { type: "multiple_choice", script: "I have a new clock. It is seven o'clock. I go to school now.", q: "What time is it?", options: ["6:00", "7:00", "8:00"], a: "7:00", lesson: "Nghe từ khóa thời gian: 'seven o'clock' → 7:00." },
+            { type: "multiple_choice", script: "This is my classroom. There are twenty desks. They are all new.", q: "How many desks are there?", options: ["12", "20", "22"], a: "20", lesson: "Phân biệt số đếm: 'twenty' là số 20." },
+            { type: "multiple_choice", script: "Look at my school bag. It is big and blue. I like it very much.", q: "What color is the school bag?", options: ["red", "blue", "black"], a: "blue", lesson: "Nghe tính từ chỉ màu sắc: 'blue' (màu xanh dương)." },
+            { type: "multiple_choice", script: "I have a new pencil. It is yellow and long. It is on the table.", q: "What object is yellow?", options: ["a pen", "a ruler", "a pencil"], a: "a pencil", lesson: "Kết hợp nghe đồ vật và màu sắc: 'pencil' và 'yellow'." },
+            { type: "fill_blank", script: "This is my teacher. Her name is Hoa. She is very kind.", q: "The teacher's name is ___.", a: "Hoa", lesson: "Nghe tên riêng ngay sau cụm từ 'name is'." },
+            { type: "fill_blank", script: "Open your book, please. Turn to page ten. Let's start the lesson.", q: "Open your ___, please.", a: "book", lesson: "Nghe danh từ chỉ vật dụng học tập phổ biến." },
+            { type: "multiple_choice", script: "Good morning, teacher. How are you today? I am very happy.", q: "What is the student's greeting?", options: ["Good morning", "Good afternoon", "Goodbye"], a: "Good morning", lesson: "Nhận diện lời chào đầu ngày: 'Good morning'." },
+            { type: "multiple_choice", script: "Hi, I am Nam. I am a new student. Nice to meet you.", q: "What is the boy's name?", options: ["Duy", "Nam", "Phong"], a: "Nam", lesson: "Nghe cấu trúc giới thiệu tên: 'I am + tên'." },
+            { type: "multiple_choice", script: "My school is big. It has a library. I love my school.", q: "Is the school small?", options: ["Yes", "No"], a: "No", lesson: "Nghe tính từ trái nghĩa: Script nói 'big' nên 'small' là No." },
+            { type: "multiple_choice", script: "I have a rubber. It is in my pencil case. It is small.", q: "Is the rubber in the pencil case?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận vị trí vật dụng: 'in my pencil case'." },
+            { type: "multiple_choice", script: "My classroom is very clean. It has a big board. The board is green.", q: "What color is the board?", options: ["white", "green", "black"], a: "green", lesson: "Nghe màu sắc của vật dụng: 'green' (màu xanh lá)." },
+            { type: "multiple_choice", script: "I have a new friend. His name is Peter. He is from London.", q: "What is his name?", options: ["Peter", "Paul", "Phong"], a: "Peter", lesson: "Nghe tên riêng của người: 'Peter'." },
+            { type: "multiple_choice", script: "Look at the wall. There is a big map. It is a map of Vietnam.", q: "What is on the wall?", options: ["a clock", "a picture", "a map"], a: "a map", lesson: "Nhận diện danh từ chỉ vật dụng treo tường: 'map' (bản đồ)." },
+            { type: "multiple_choice", script: "The library is open. It has many books. I read books there.", q: "Where does the student read books?", options: ["at home", "in the library", "in the gym"], a: "in the library", lesson: "Nghe địa điểm trong trường học: 'library' (thư viện)." },
+            { type: "fill_blank", script: "Close your notebook, please. Take out your pen. Write the lesson now.", q: "Close your ___, please.", a: "notebook", lesson: "Phân biệt 'book' và 'notebook' (vở ghi chép)." },
+            { type: "fill_blank", script: "I have a sharpener. It is pink and small. It is in my hand.", q: "What does the student have? → A ___", a: "sharpener", lesson: "Nghe danh từ vật dụng học tập: 'sharpener' (gọt bút chì)." },
+            { type: "multiple_choice", script: "We have English today. It is my favorite subject. I like it a lot.", q: "What is the favorite subject?", options: ["Math", "English", "Music"], a: "English", lesson: "Nghe tên môn học: 'English'." },
+            { type: "multiple_choice", script: "Sit down, please. Open your eyes. Let's play a game.", q: "What does the teacher say?", options: ["Sit down", "Stand up", "Be quiet"], a: "Sit down", lesson: "Nhận diện câu mệnh lệnh cơ bản trong lớp." },
+            { type: "multiple_choice", script: "This is my computer room. It is very large. There are thirty computers.", q: "Are there 30 computers?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận số lượng (thirty = 30) trong câu Đúng/Sai." },
+            { type: "multiple_choice", script: "My school has a garden. There are many flowers. It is very beautiful.", q: "Does the school have a garden?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận sự tồn tại của cơ sở vật chất: 'has a garden'." },
+            // --- TIẾP TỤC CHỦ ĐỀ VẬT DỤNG & LỚP HỌC ---
+            { type: "multiple_choice", script: "I have a ruler. It is on the desk. It is thirty centimeters long.", q: "Where is the ruler?", options: ["on the chair", "on the desk", "in the bag"], a: "on the desk", lesson: "Nghe giới từ chỉ vị trí: 'on the desk'." },
+            { type: "multiple_choice", script: "Look at the window. It is open. The weather is cool today.", q: "Is the window closed?", options: ["Yes", "No"], a: "No", lesson: "Xác nhận trạng thái: Script nói 'open' nên 'closed' là No." },
+            { type: "fill_blank", script: "This is my classroom. It has a projector. We watch videos here.", q: "The classroom has a ___.", a: "projector", lesson: "Nghe danh từ thiết bị hiện đại: 'projector' (máy chiếu)." },
+            { type: "multiple_choice", script: "I need a compass. It is for my Math class. It is in my drawer.", q: "What is the compass for?", options: ["Music class", "Math class", "History class"], a: "Math class", lesson: "Nghe tên môn học đi kèm vật dụng: 'Math class'." },
+            { type: "multiple_choice", script: "There are two posters. They are on the wall. They show the alphabet.", q: "How many posters are there?", options: ["1", "2", "3"], a: "2", lesson: "Nghe số đếm cơ bản: 'two' là 2." },
+            { type: "fill_blank", script: "Where is your calculator? It is in my school bag. I use it for Math.", q: "The ___ is in the bag.", a: "calculator", lesson: "Nghe vật dụng tính toán: 'calculator' (máy tính bỏ túi)." },
+            { type: "multiple_choice", script: "Stand up, please. Go to the board. Write your name there.", q: "Where does the student go?", options: ["to the board", "to the door", "to the library"], a: "to the board", lesson: "Nghe cụm từ chỉ hướng di chuyển: 'go to the board'." },
+            { type: "multiple_choice", script: "The school gate is red. It is very big. My school starts at 8 am.", q: "What color is the school gate?", options: ["red", "blue", "yellow"], a: "red", lesson: "Nghe tính từ màu sắc: 'red'." },
+            { type: "multiple_choice", script: "I have many colored pencils. There are twelve colors. I love drawing pictures.", q: "How many colors are there?", options: ["10", "12", "20"], a: "12", lesson: "Nghe số đếm: 'twelve' là số 12." },
+            { type: "fill_blank", script: "This is my desk. There is a lamp on it. It helps me read.", q: "There is a ___ on the desk.", a: "lamp", lesson: "Nghe danh từ chỉ vật dụng phát sáng: 'lamp' (đèn)." },
+
+            // --- CHỦ ĐỀ BẠN BÈ & HOẠT ĐỘNG TẠI TRƯỜNG ---
+            { type: "multiple_choice", script: "Meet my friend, Lan. She has glasses. She is very smart.", q: "Does Lan have glasses?", options: ["Yes", "No"], a: "Yes", lesson: "Nghe từ khóa đặc điểm ngoại hình: 'glasses' (kính mắt)." },
+            { type: "multiple_choice", script: "We have a break now. We play football in the yard. It is fun.", q: "What sport do they play?", options: ["basketball", "football", "tennis"], a: "football", lesson: "Nghe tên môn thể thao: 'football'." },
+            { type: "fill_blank", script: "My teacher is Mr. Loc. He teaches History. He is very funny.", q: "Mr. Loc teaches ___.", a: "History", lesson: "Nghe tên môn học: 'History' (Lịch sử)." },
+            { type: "multiple_choice", script: "The canteen is small. I buy milk there. The milk is cold.", q: "What does the student buy?", options: ["water", "milk", "juice"], a: "milk", lesson: "Nghe danh từ đồ uống: 'milk'." },
+            { type: "multiple_choice", script: "I go to school by bike. My bike is green. I go with my brother.", q: "How does the student go to school?", options: ["by bus", "by car", "by bike"], a: "by bike", lesson: "Nghe phương tiện giao thông: 'by bike'." },
+            { type: "multiple_choice", script: "Listen to the music. It is time for Music class. I like singing.", q: "Is it time for Art class?", options: ["Yes", "No"], a: "No", lesson: "Nghe phân biệt môn học: 'Music' chứ không phải 'Art'." },
+            { type: "fill_blank", script: "Please be quiet. The students are doing a test. Do not talk.", q: "Be ___, please.", a: "quiet", lesson: "Nghe tính từ chỉ trạng thái: 'quiet' (yên lặng)." },
+            { type: "multiple_choice", script: "Look at the map. It is on page fifteen. We learn about geography.", q: "Which page is the map on?", options: ["5", "15", "50"], a: "15", lesson: "Phân biệt số đếm: 'fifteen' là 15." },
+            { type: "multiple_choice", script: "I have a big eraser. It is pink and white. It is in my hand.", q: "Is the eraser small?", options: ["Yes", "No"], a: "No", lesson: "Nghe tính từ trái nghĩa: Script nói 'big' nên 'small' là No." },
+            { type: "fill_blank", script: "Today is Monday. We have a flag ceremony. We wear school uniforms.", q: "Today is ___.", a: "Monday", lesson: "Nghe danh từ chỉ thứ trong tuần: 'Monday'." },
+            { type: "multiple_choice", script: "Look at the park. It is very dirty. Let's pick up the trash.", q: "Is the park clean?", options: ["Yes", "No"], a: "No", lesson: "Nghe tính từ trái nghĩa: 'dirty' (bẩn) nên 'clean' là No." },
+            { type: "multiple_choice", script: "This is a green bin. Put the paper here. We can recycle it.", q: "What should we put in the green bin?", options: ["paper", "food", "glass"], a: "paper", lesson: "Nghe danh từ vật liệu: 'paper' (giấy)." },
+            { type: "multiple_choice", script: "I have a reusable bag. It is made of cloth. I don't use plastic bags.", q: "What is the bag made of?", options: ["plastic", "cloth", "paper"], a: "cloth", lesson: "Nghe danh từ vật liệu: 'cloth' (vải)." },
+            { type: "fill_blank", script: "Please turn off the lights. It saves energy. Do it before you leave.", q: "Turn off the ___, please.", a: "lights", lesson: "Nghe danh từ chỉ thiết bị điện: 'lights' (đèn)." },
+            { type: "multiple_choice", script: "We should plant trees. Trees give us fresh air. My school has ten new trees.", q: "How many new trees are there?", options: ["5", "10", "20"], a: "10", lesson: "Nghe số đếm: 'ten' là 10." },
+            { type: "fill_blank", script: "Don't waste water. Close the tap tightly. Water is important.", q: "Close the ___ , please.", a: "tap", lesson: "Nghe danh từ vật dụng nhà tắm/bếp: 'tap' (vòi nước)." },
+            { type: "multiple_choice", script: "I collect old bottles. They are made of plastic. I put them in the bin.", q: "What is made of plastic?", options: ["bottles", "books", "cans"], a: "bottles", lesson: "Nghe danh từ đồ vật: 'bottles' (chai lọ)." },
+            { type: "multiple_choice", script: "The air is not clean. There are too many cars. We should ride bikes.", q: "What should we ride?", options: ["cars", "buses", "bikes"], a: "bikes", lesson: "Nghe danh từ phương tiện thân thiện môi trường: 'bikes'." },
+            { type: "fill_blank", script: "Keep the school clean. Do not litter. Put trash in the bin.", q: "Put ___ in the bin.", a: "trash", lesson: "Nghe danh từ chỉ rác thải: 'trash' hoặc 'litter'." },
+            { type: "multiple_choice", script: "This is a glass jar. You can use it again. It is good for the Earth.", q: "Is the jar made of glass?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận vật liệu: 'glass' (thủy tinh)." },
+            { type: "multiple_choice", script: "I love animals. I help protect the forest. Many birds live there.", q: "Where do the birds live?", options: ["in the forest", "in the city", "in the house"], a: "in the forest", lesson: "Nghe danh từ địa điểm tự nhiên: 'forest' (khu rừng)." },
+            { type: "fill_blank", script: "My mom recycles cans. They are made of metal. She is very eco-friendly.", q: "The cans are made of ___.", a: "metal", lesson: "Nghe danh từ vật liệu: 'metal' (kim loại)." },
+            { type: "multiple_choice", script: "It is Earth Day today. We wear green T-shirts. We clean the beach.", q: "Where do they clean?", options: ["the school", "the park", "the beach"], a: "the beach", lesson: "Nghe địa điểm: 'the beach' (bãi biển)." },
+            { type: "multiple_choice", script: "Do not throw away old clothes. Give them to friends. It is a good idea.", q: "Should we throw away old clothes?", options: ["Yes", "No"], a: "No", lesson: "Nghe từ phủ định: 'Do not throw away'." },
+            { type: "fill_blank", script: "I use a refillable bottle. I bring water from home. It is very easy.", q: "I bring ___ from home.", a: "water", lesson: "Nghe danh từ đồ uống: 'water'." },
+            { type: "multiple_choice", script: "Look at the flowers. Do not pick them. Let them grow.", q: "Can we pick the flowers?", options: ["Yes", "No"], a: "No", lesson: "Nghe câu mệnh lệnh phủ định: 'Do not pick'." },
+            { type: "multiple_choice", script: "We have three bins. One for paper, one for plastic. One for food waste.", q: "How many bins are there?", options: ["2", "3", "4"], a: "3", lesson: "Nghe số đếm: 'three' là 3." },
+            { type: "fill_blank", script: "I like the sun. Solar energy is great. It is clean energy.", q: "I like the ___.", a: "sun", lesson: "Nghe danh từ thiên nhiên: 'sun' (mặt trời)." },
+            { type: "multiple_choice", script: "Save the Earth. Recycle your trash. Start today.", q: "When should we start?", options: ["today", "tomorrow", "next week"], a: "today", lesson: "Nghe từ chỉ thời gian: 'today' (hôm nay)." },
+            { type: "multiple_choice", script: "Is that a plastic spoon? No, it is a wooden spoon. It is better.", q: "Is the spoon made of wood?", options: ["Yes", "No"], a: "Yes", lesson: "Nghe tính từ vật liệu: 'wooden' (làm bằng gỗ)." },
+            { type: "multiple_choice", script: "Look at the ocean. It is beautiful. We must keep it clean.", q: "Is the ocean dirty?", options: ["Yes", "No"], a: "No", lesson: "Nghe tính từ miêu tả: 'beautiful' và 'keep it clean' → đại dương không bẩn." },
+            { type: "multiple_choice", script: "I have an old box. I use it for my toys. This is reuse.", q: "What does the student reuse?", options: ["a box", "a bag", "a bottle"], a: "a box", lesson: "Nghe danh từ chỉ đồ vật: 'box' (chiếc hộp)." },
+            { type: "fill_blank", script: "Do not waste paper. Write on both sides. Save the trees.", q: "Do not waste ___.", a: "paper", lesson: "Nghe danh từ chỉ vật liệu: 'paper' (giấy)." },
+            { type: "multiple_choice", script: "There is a blue bin. It is for glass. Put the bottles here.", q: "What color is the bin for glass?", options: ["blue", "red", "yellow"], a: "blue", lesson: "Kết hợp nghe màu sắc và công dụng của thùng rác." },
+            { type: "multiple_choice", script: "I like walking to school. It is good for the air. I don't go by car.", q: "How does the student go to school?", options: ["by car", "by walking", "by bus"], a: "by walking", lesson: "Nghe hoạt động bảo vệ môi trường: 'walking' (đi bộ)." },
+            { type: "fill_blank", script: "Look at the small bird. It is hungry. Let's give it some food.", q: "The student gives ___ to the bird.", a: "food", lesson: "Nghe danh từ cơ bản: 'food' (thức ăn)." },
+            { type: "multiple_choice", script: "The river is very long. Many fish live there. We should not throw trash in it.", q: "Are there fish in the river?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận thông tin: 'Many fish live there'." },
+            { type: "multiple_choice", script: "I use a bamboo straw. It is better than plastic. I use it every day.", q: "What is the straw made of?", options: ["plastic", "bamboo", "metal"], a: "bamboo", lesson: "Nghe danh từ vật liệu mới: 'bamboo' (tre)." },
+            { type: "fill_blank", script: "Please plant a flower. It makes the garden pretty. I love nature.", q: "Plant a ___, please.", a: "flower", lesson: "Nghe danh từ chỉ thực vật: 'flower' (bông hoa)." },
+            { type: "multiple_choice", script: "Turn off the TV. Nobody is watching it. Let's save electricity.", q: "What should we turn off?", options: ["the radio", "the lights", "the TV"], a: "the TV", lesson: "Nghe tên thiết bị điện gia dụng: 'TV'." },
+            { type: "multiple_choice", script: "This is a compost bin. We put food waste here. It is good for plants.", q: "Is the bin for food waste?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận từ khóa: 'food waste' (rác thải thực phẩm)." },
+            { type: "fill_blank", script: "I have a cloth bag. I use it for shopping. It is very strong.", q: "The bag is made of ___.", a: "cloth", lesson: "Nghe danh từ vật liệu: 'cloth' (vải)." },
+            { type: "multiple_choice", script: "We have a clean-up day. We clean the classroom. It is on Friday.", q: "When is the clean-up day?", options: ["Monday", "Wednesday", "Friday"], a: "Friday", lesson: "Nghe danh từ chỉ thứ trong tuần: 'Friday'." },
+            { type: "multiple_choice", script: "Do not use plastic cups. Use glass cups instead. They are safer.", q: "Are glass cups better?", options: ["Yes", "No"], a: "Yes", lesson: "Nghe câu so sánh ngầm: 'Use glass cups instead' → khuyến khích dùng cốc thủy tinh." },
+            { type: "fill_blank", script: "I collect old newspapers. I give them to the school. We recycle them.", q: "The student collects old ___.", a: "newspapers", lesson: "Nghe danh từ ghép: 'newspapers' (báo)." },
+            { type: "multiple_choice", script: "There is a forest near here. It has many green trees. Do not start a fire.", q: "Is the forest far away?", options: ["Yes", "No"], a: "No", lesson: "Nghe trạng từ chỉ khoảng cách: 'near' (gần) trái nghĩa với 'far' (xa)." },
+            { type: "multiple_choice", script: "I have a metal water bottle. I use it every school day. It is pink.", q: "What color is the bottle?", options: ["red", "pink", "blue"], a: "pink", lesson: "Nghe tính từ chỉ màu sắc: 'pink' (màu hồng)." },
+            { type: "fill_blank", script: "The Earth is our home. We must protect it. Be kind to nature.", q: "The Earth is our ___.", a: "home", lesson: "Nghe danh từ chỉ nơi chốn: 'home' (ngôi nhà)." },
+            { type: "multiple_choice", script: "Look! A plastic bag is in the tree. Let's take it down. Put it in the bin.", q: "Where is the plastic bag?", options: ["in the bin", "in the tree", "on the ground"], a: "in the tree", lesson: "Nghe vị trí đồ vật: 'in the tree'." },
+            { type: "multiple_choice", script: "I like to recycle. It is a good habit. My friends like it too.", q: "Is recycling a good habit?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận nhận định tích cực: 'good habit' (thói quen tốt)." },
+            { type: "multiple_choice", script: "My future house is a UFO. It can fly in the sky. It is very cool.", q: "What type of house is it?", options: ["a UFO", "a boat", "a tent"], a: "a UFO", lesson: "Nghe danh từ chỉ loại nhà: 'UFO' (đĩa bay)." },
+            { type: "multiple_choice", script: "I will live on the moon. It is very quiet there. I can see the Earth.", q: "Where will the house be?", options: ["on the moon", "under the sea", "in the mountains"], a: "on the moon", lesson: "Nghe cụm từ chỉ nơi chốn: 'on the moon' (trên mặt trăng)." },
+            { type: "fill_blank", script: "My house will have a robot. It can cook my meals. I love my robot.", q: "The house will have a ___.", a: "robot", lesson: "Nghe danh từ chỉ thiết bị thông minh: 'robot'." },
+            { type: "multiple_choice", script: "There is a smart TV. It helps me surf the internet. It is very big.", q: "Is the TV smart?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận tính chất vật dụng: 'smart TV'." },
+            { type: "multiple_choice", script: "My future house has twenty rooms. It is a very large house. Many people can stay.", q: "How many rooms are there?", options: ["12", "20", "22"], a: "20", lesson: "Nghe số đếm: 'twenty' là 20." },
+            { type: "fill_blank", script: "I will live in a smart house. It uses solar energy. It is good for the Earth.", q: "The house uses ___ energy.", a: "solar", lesson: "Nghe từ khóa về năng lượng: 'solar' (mặt trời)." },
+            { type: "multiple_choice", script: "My house is under the sea. I can see many fish. It is very blue.", q: "Is the house in the sky?", options: ["Yes", "No"], a: "No", lesson: "Nghe vị trí: 'under the sea' (dưới biển) nên 'in the sky' là No." },
+            { type: "multiple_choice", script: "A smart robot will clean the floor. I don't need to do housework. It is great.", q: "What will the robot do?", options: ["cook meals", "clean the floor", "wash clothes"], a: "clean the floor", lesson: "Nghe cụm động từ chỉ hoạt động: 'clean the floor'." },
+            { type: "fill_blank", script: "My bedroom will be blue. I will have a smart bed. It is very comfortable.", q: "The bedroom will be ___.", a: "blue", lesson: "Nghe màu sắc của căn phòng: 'blue'." },
+            { type: "multiple_choice", script: "I will have a super car. It can fly and swim. It is silver.", q: "Can the car fly?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận khả năng của đồ vật: 'can fly'." },
+            { type: "multiple_choice", script: "My future house is on an island. It is very peaceful. I go there by boat.", q: "Where is the house?", options: ["on an island", "in the city", "in the forest"], a: "on an island", lesson: "Nghe danh từ nơi chốn: 'island' (hòn đảo)." },
+            { type: "fill_blank", script: "The robot will water the flowers. The garden is very big. I like flowers.", q: "The robot will water the ___.", a: "flowers", lesson: "Nghe danh từ chỉ thực vật: 'flowers'." },
+            { type: "multiple_choice", script: "My future house has a swimming pool. It is on the roof. I swim every day.", q: "Where is the swimming pool?", options: ["in the garden", "on the roof", "in the house"], a: "on the roof", lesson: "Nghe vị trí: 'on the roof' (trên mái nhà)." },
+            { type: "multiple_choice", script: "We will have smart clocks. They will wake us up. They can speak.", q: "Can the clocks speak?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận khả năng: 'can speak' (biết nói)." },
+            { type: "fill_blank", script: "My house will be made of glass. I can see everything outside. It is bright.", q: "The house is made of ___.", a: "glass", lesson: "Nghe danh từ vật liệu: 'glass' (thủy tinh)." },
+            { type: "multiple_choice", script: "There will be a big garden. I will plant many trees. It will be green.", q: "Will there be a garden?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận sự tồn tại: 'will be a big garden'." },
+            { type: "multiple_choice", script: "My smart fridge will buy food. It knows what I need. It is very smart.", q: "What will the fridge do?", options: ["cook food", "buy food", "wash dishes"], a: "buy food", lesson: "Nghe cụm động từ: 'buy food' (mua thức ăn)." },
+            { type: "fill_blank", script: "I will live in a palace. It is for a king. It is very beautiful.", q: "The student will live in a ___.", a: "palace", lesson: "Nghe danh từ chỉ loại nhà: 'palace' (cung điện)." },
+            { type: "multiple_choice", script: "My house will have a door. It opens when it sees me. I don't need a key.", q: "Does the student need a key?", options: ["Yes", "No"], a: "No", lesson: "Nghe từ phủ định: 'don't need a key'." },
+            { type: "multiple_choice", script: "The house will be in the mountains. It is very high. The air is fresh.", q: "Where is the house?", options: ["in the mountains", "at the beach", "underground"], a: "in the mountains", lesson: "Nghe danh từ địa điểm: 'mountains' (núi)." }
+          ],
+          medium: [
+            { type: "multiple_choice", script: "You should exercise at least 3 times a week to stay healthy.", q: "What does the speaker recommend?", options: ["exercise every day", "exercise 3 times a week", "exercise once a week"], a: "exercise 3 times a week", lesson: "Nghe cấu trúc 'should + V' để xác định lời khuyên." },
+            { type: "multiple_choice", script: "Go straight, then turn left at the bank.", q: "What direction does the speaker give?", options: ["turn right at bank", "go straight and turn left", "turn right then straight"], a: "go straight and turn left", lesson: "Nghe chỉ đường: straight = thẳng, turn left = rẽ trái, at = tại." },
+            { type: "fill_blank", script: "I'd like to book a table for four people at 7 pm.", q: "How many people is the table booked for? → ___ people.", a: "four", lesson: "Nghe số lượng: 'For four people' = đặt bàn cho 4 người." },
+            { type: "multiple_choice", script: "Please note: the meeting is at 3 pm, not 2 pm.", q: "When is the meeting?", options: ["2 pm", "3 pm", "4 pm"], a: "3 pm", lesson: "Nghe thông tin đính chính: NOT 2pm → cuộc họp lúc 3 pm." },
+            { type: "multiple_choice", script: "Welcome to my house. It is a smart house. It is on the moon. There are six rooms in my house. My favorite room is the living room. It has a big window. I can see the Earth from here. It looks blue and beautiful. I love my future house.", q: "Why does the student like the living room?", options: ["It has a robot", "He can see the Earth", "It is very big"], a: "He can see the Earth", lesson: "Nghe chi tiết ở giữa đoạn: 'see the Earth from here'." },
+            { type: "multiple_choice", script: "Hi, I am Robot Alpha. I live in a big house. I can do many things. I can clean the floors. I can wash the dishes. I can also water the flowers in the garden. But I cannot cook meals. My owner cooks the meals. I am a happy robot.", q: "What is one thing Robot Alpha cannot do?", options: ["water flowers", "clean floors", "cook meals"], a: "cook meals", lesson: "Nghe từ phủ định: 'cannot cook meals'." },
+            { type: "fill_blank", script: "This is my dream school. It is very large and modern. There is a big swimming pool. There is also a computer room. My school has a library with many books. I go to the library every day. I like reading comic books there. Reading is my favorite hobby. I love my school very much.", q: "The student likes reading ___ books.", a: "comic", lesson: "Nghe tính từ bổ nghĩa cho danh từ: 'comic books'." },
+            { type: "multiple_choice", script: "Today is Sunday. The weather is sunny and hot. I am at the park with my friends. We are picking up trash. There is a lot of plastic on the grass. We put the trash in the bins. We want to protect the environment. We are tired but happy. It is a good day.", q: "What are the students doing at the park?", options: ["planting trees", "picking up trash", "playing football"], a: "picking up trash", lesson: "Nghe cụm động từ chỉ hành động xuyên suốt: 'picking up trash'." },
+            { type: "multiple_choice", script: "My future house will be under the sea. It will be made of strong glass. I can see sharks and fish swimming around. There are four bedrooms in the house. There is also a big kitchen. A robot will help me with the housework. It can laundry the clothes. I will have a great life there.", q: "How many bedrooms will the house have?", options: ["4", "5", "6"], a: "4", lesson: "Nghe số lượng: 'four bedrooms'." },
+            { type: "fill_blank", script: "Hello, I am Nam. Today I want to talk about recycling. I have many old plastic bottles at home. I don't throw them away. I use them to make flower pots. I put small flowers in the pots. They look very pretty. My house is green and clean. You should do it too.", q: "Nam makes ___ pots from old bottles.", a: "flower", lesson: "Nghe danh từ ghép: 'flower pots' (chậu hoa)." },
+            { type: "multiple_choice", script: "Welcome to our green club. We have many activities. On Monday, we grow vegetables. On Wednesday, we clean the school lake. On Friday, we collect old paper. Many students join our club. We want to save the Earth. It is very important. Joining us is fun.", q: "What does the club do on Wednesday?", options: ["grow vegetables", "clean the lake", "collect paper"], a: "clean the lake", lesson: "Nghe từ chỉ thời gian phối hợp hành động: 'Wednesday' + 'clean the school lake'." },
+            { type: "multiple_choice", script: "I have a new robot teacher. His name is Mr. Bot. He is very tall and silver. He can speak three languages. He teaches us Math and English. He never gets angry. He explains the lessons very slowly. We all like him. He is a great teacher.", q: "How many languages can Mr. Bot speak?", options: ["2", "3", "4"], a: "3", lesson: "Nghe số đếm: 'three languages'." },
+            { type: "fill_blank", script: "My future bedroom is very special. The walls can change colors. When I am sad, they turn yellow. When I am happy, they turn pink. There is a smart bed in the room. It can play music for me. I can sleep very well. It is a dream room.", q: "The walls turn ___ when the student is happy.", a: "pink", lesson: "Nghe điều kiện đi kèm màu sắc: 'happy' + 'pink'." },
+            { type: "multiple_choice", script: "Look at this picture. This is my eco-friendly house. It has solar panels on the roof. They use sunlight to make electricity. I don't use coal or gas. My house is very quiet. It is in the countryside. I have a small garden too. I grow my own food.", q: "Where is the eco-friendly house?", options: ["in the city", "in the countryside", "on the moon"], a: "in the countryside", lesson: "Nghe danh từ chỉ nơi chốn: 'countryside' (nông thôn)." },
+            { type: "multiple_choice", script: "My family is quite big. There are six people living in my house. I live with my parents and my two sisters. My grandfather also lives with us. He is seventy years old but very strong. He likes gardening in the morning. We often have dinner together at 7 pm. I love my big family.", q: "How many sisters does the speaker have?", options: ["one", "two", "three"], a: "two", lesson: "Nghe số lượng thành viên: 'two sisters'." },
+            { type: "multiple_choice", script: "Today is my mother's birthday. My father is cooking a special dinner in the kitchen. My sister is making a big chocolate cake. I am cleaning the living room and setting the table. My brother is buying some beautiful flowers. We want to give her a big surprise. Everyone is very busy but happy.", q: "What is the sister doing?", options: ["cleaning the room", "buying flowers", "making a cake"], a: "making a cake", lesson: "Phân biệt hoạt động của các thành viên: 'sister' + 'making a cake'." },
+            { type: "fill_blank", script: "I have a younger brother named Minh. He is ten years old. He has short black hair and big eyes. Minh is very sporty. He plays football every afternoon after school. He also likes swimming on weekends. He wants to be a famous football player in the future. He is my best friend.", q: "Minh wants to be a ___ player.", a: "football", lesson: "Nghe danh từ chỉ nghề nghiệp/sở thích: 'football player'." },
+            { type: "multiple_choice", script: "My aunt and uncle live in a small farmhouse. They have many animals like chickens and ducks. My cousin, Hoa, lives there too. She is the same age as me. We often visit them on summer holidays. We like picking fruit in their garden. The air there is very fresh and quiet. It is a lovely place.", q: "Who is the speaker's cousin?", options: ["Minh", "Hoa", "Lan"], a: "Hoa", lesson: "Nghe danh từ chỉ mối quan hệ: 'My cousin, Hoa'." },
+            { type: "multiple_choice", script: "Look at this photo. This is my grandfather. He was a teacher ten years ago. Now he is retired. He likes reading newspapers and playing chess. He often tells me funny stories before I go to bed. He is very kind and patient. I learn many things from him.", q: "What was the grandfather's job?", options: ["doctor", "teacher", "farmer"], a: "teacher", lesson: "Nghe danh từ chỉ nghề nghiệp trong quá khứ: 'was a teacher'." },
+            { type: "fill_blank", script: "My father is a doctor. He works at a big hospital in the city. He goes to work very early in the morning. He comes home late in the evening. He is often tired but he loves helping people. On Sundays, he stays at home and plays with me. He is a great father.", q: "The father works at a ___.", a: "hospital", lesson: "Nghe danh từ chỉ nơi chốn: 'hospital' (bệnh viện)." },
+            { type: "multiple_choice", script: "My family loves weekends. On Saturday morning, we usually go to the park. My dad and I play badminton. My mom and my sister ride their bikes. In the afternoon, we go to the cinema or the supermarket. We always have a lot of fun together. Weekends are the best time for us.", q: "What do the dad and the speaker do on Saturday morning?", options: ["ride bikes", "go shopping", "play badminton"], a: "play badminton", lesson: "Kết hợp nghe tên người và hành động tương ứng." },
+            { type: "multiple_choice", script: "I have a sister named Lan. She is an English student at a university. She is very tall and has long brown hair. Lan is very hard-working. She speaks English very well. She often helps me with my homework in the evening. I want to speak English as well as her.", q: "Does Lan help the speaker with homework?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận hành động: 'helps me with my homework'." },
+            { type: "fill_blank", script: "My grandmother lives in the countryside. She has a beautiful garden with many roses. She loves flowers very much. Every morning, she waters them and talks to them. She also grows some vegetables like tomatoes and carrots. Her house is small but very pretty. I love visiting her.", q: "The grandmother grows ___ and carrots.", a: "tomatoes", lesson: "Nghe danh từ chỉ rau củ: 'tomatoes'." },
+            { type: "multiple_choice", script: "There are four people in my family. My parents, my brother and me. My brother is older than me. He is a high school student. He likes playing computer games in his free time. I like drawing pictures. We have different hobbies but we are very close. We often share our toys.", q: "Who is older, the speaker or the brother?", options: ["the speaker", "the brother"], a: "the brother", lesson: "Nghe cấu trúc so sánh: 'brother is older than me'." },
+            { type: "multiple_choice", script: "My uncle is a photographer. He travels to many places to take photos. He has a very big camera. Last week, he visited my family. He took many beautiful pictures of us. He also gave me a small photo album. I want to be a photographer like him one day.", q: "What is the uncle's job?", options: ["photographer", "driver", "chef"], a: "photographer", lesson: "Nghe danh từ nghề nghiệp: 'photographer' (thợ chụp ảnh)." },
+            { type: "fill_blank", script: "Every evening, my family gathers in the living room. My father watches the news on TV. My mother reads a book or a magazine. I do my homework and my little sister plays with her dolls. We talk about our day and laugh together. It is a very warm and happy time.", q: "The little sister plays with her ___.", a: "dolls", lesson: "Nghe danh từ chỉ đồ chơi: 'dolls' (búp bê)." },
+            { type: "multiple_choice", script: "My cousin lives in a big city. His house is a modern apartment on the tenth floor. It has a great view of the city. He lives with his parents and a small dog. The dog's name is Lucky. Lucky is very friendly and smart. I want to visit him next month.", q: "What floor is the apartment on?", options: ["5th floor", "10th floor", "12th floor"], a: "10th floor", lesson: "Nghe số thứ tự: 'tenth floor' = tầng 10." },
+            { type: "multiple_choice", script: "My mother is a teacher. bà teaches at a primary school near my house. She loves her students very much. She often stays late to prepare lessons. At home, she is a great cook. She makes the best spring rolls in the world. I love her food.", q: "What is the mother's favorite dish to cook?", options: ["pizza", "spring rolls", "noodles"], a: "spring rolls", lesson: "Nghe tên món ăn: 'spring rolls' (nem/chả giò)." },
+            { type: "fill_blank", script: "I have a lot of cousins. We often meet at my grandparents' house on holidays. We play hide and seek in the garden. We also go fishing in the small pond. My grandfather teaches us how to catch fish. It is very exciting. We have a great time together.", q: "They go ___ in the small pond.", a: "fishing", lesson: "Nghe hoạt động: 'go fishing' (đi câu cá)." },
+            { type: "multiple_choice", script: "My father has a new hobby. He likes wood carving. He makes small animals from wood. He made a wooden cat for me last week. It looks very real. He spends two hours every day on his hobby. He is very creative and patient. Everyone likes his work.", q: "How much time does the father spend on his hobby every day?", options: ["one hour", "two hours", "three hours"], a: "two hours", lesson: "Nghe thời lượng: 'two hours'." },
+            { type: "multiple_choice", script: "My family is going on a vacation next week. We are going to the beach. My father is checking the car. My mother is packing the suitcases. I am looking for my swimsuit and sunglasses. My brother is bringing his camera. We are all very excited about the trip.", q: "Where is the family going?", options: ["to the mountains", "to the beach", "to the city"], a: "to the beach", lesson: "Nghe danh từ địa điểm: 'the beach' (bãi biển)." },
+            { type: "fill_blank", script: "My brother is very good at music. He can play the guitar and the piano. He practices every day for one hour. He wants to join a music band at his school. He also likes singing English songs. His voice is very nice. I like listening to him play.", q: "The brother can play the guitar and the ___.", a: "piano", lesson: "Nghe danh từ nhạc cụ: 'piano'." },
+            { type: "multiple_choice", script: "My aunt is a nurse. She works in a small clinic. She wears a white uniform every day. She is very kind to her patients. She often gives them advice on how to stay healthy. In her free time, she likes yoga. She says yoga is good for her health.", q: "What does the aunt do in her free time?", options: ["plays tennis", "does yoga", "goes swimming"], a: "does yoga", lesson: "Nghe tên hoạt động: 'yoga'." },
+            { type: "multiple_choice", script: "Our family has a small kitten. Its name is Mimi. Mimi has white fur and green eyes. It is very playful. It likes chasing balls and sleeping in my bed. My mom gives it milk every morning. We all love Mimi very much. It is a part of our family.", q: "What color are Mimi's eyes?", options: ["blue", "green", "brown"], a: "green", lesson: "Nghe mô tả màu sắc bộ phận: 'green eyes'." },
+            { type: "multiple_choice", script: "Hi, I am Phong. This is my new school. It has three floors and a big yard. There are thirty classrooms in total. My classroom is on the second floor. It is very bright and clean. I have many new friends here. We often play football in the yard during break time. I really like my school.", q: "Where is Phong's classroom?", options: ["on the first floor", "on the second floor", "on the third floor"], a: "on the second floor", lesson: "Nghe số thứ tự vị trí: 'second floor' = tầng 2." },
+            { type: "multiple_choice", script: "My best friend is Nam. He is very tall and sporty. He has short black hair. We are in the same class. Nam is very good at Math. He often helps me with difficult exercises. In our free time, we like playing chess. He is a very kind friend.", q: "What subject is Nam good at?", options: ["English", "Math", "Science"], a: "Math", lesson: "Nghe danh từ chỉ môn học: 'good at Math'." },
+            { type: "fill_blank", script: "Today we have a science project. I am working with Lan and Duy. We are making a model of a volcano. Lan is painting the volcano. Duy is preparing the glue. I am writing the report. We need some paper and colors. We hope our project will be the best in class.", q: "The students are making a model of a ___.", a: "volcano", lesson: "Nghe danh từ chủ đề: 'volcano' (núi lửa)." },
+            { type: "multiple_choice", script: "Excuse me, can I borrow your rubber? I forgot mine at home. I also need a ruler to draw a line. My pencil case is almost empty today. Oh, thank you very much! You are so helpful. I will give them back to you after the lesson. See you later.", q: "What does the speaker want to borrow first?", options: ["a ruler", "a pen", "a rubber"], a: "a rubber", lesson: "Nghe thứ tự các đồ vật được nhắc đến: 'borrow your rubber' (tẩy)." },
+            { type: "multiple_choice", script: "Our school has a big library. It is my favorite place. There are thousands of books there. I often go there with my friends on Tuesday. We read storybooks and do our homework together. The library is very quiet. The librarian is very friendly. She helps us find the books we need.", q: "When does the speaker go to the library?", options: ["on Monday", "on Tuesday", "on Friday"], a: "on Tuesday", lesson: "Nghe danh từ chỉ thứ trong tuần: 'Tuesday'." },
+            { type: "fill_blank", script: "Look at the school notice board. There is a music club meeting. It is at 4 pm today in the music room. We can learn how to play the guitar. We can also practice singing English songs. I want to join the club with my friend, Mai. It will be fun.", q: "The music club meeting is at ___ pm.", a: "4", lesson: "Nghe thông tin thời gian: '4 pm'." },
+            { type: "multiple_choice", script: "Today is a special day at school. We have an Art exhibition. Many students draw beautiful pictures. I draw a picture of my family. My friend, Hoa, draws a picture of a green forest. Our teacher hangs them on the wall. Many parents come to see our work. We are very proud.", q: "What does Hoa draw?", options: ["her family", "a green forest", "a big school"], a: "a green forest", lesson: "Phân biệt thông tin giữa các nhân vật: 'Hoa' + 'green forest'." },
+            { type: "multiple_choice", script: "We have a new English teacher. Her name is Ms. Linh. She is young and very beautiful. She has long black hair. She speaks English very fast but she is very kind. She often plays games with us in class. We learn many new words and songs. I love her lessons.", q: "Does the new teacher have short hair?", options: ["Yes", "No"], a: "No", lesson: "Nghe mô tả ngoại hình: 'long black hair' nên 'short' là No." },
+            { type: "fill_blank", script: "Break time is my favorite time. It starts at 9:30 and ends at 9:50. I usually go to the canteen with my friends. I buy a bottle of water and some snacks. My friends like playing hide and seek. Sometimes we just sit and talk about our homework. It is very relaxing.", q: "Break time ends at ___.", a: "9:50", lesson: "Phân biệt thời gian bắt đầu và kết thúc: 'ends at 9:50'." },
+            { type: "multiple_choice", script: "This is our school gym. It is very large and modern. We have PE class here twice a week. We can play basketball or volleyball. Today, we are practicing how to throw the ball. My teacher is very patient. He shows us every step. I want to be a basketball player.", q: "How often do they have PE class?", options: ["once a week", "twice a week", "three times a week"], a: "twice a week", lesson: "Nghe trạng từ chỉ tần suất: 'twice a week' (2 lần/tuần)." },
+            { type: "multiple_choice", script: "I have a new classmate. His name is Peter. He is from Australia. He speaks English very well. He is very friendly and likes helping others. He is also very good at swimming. We often go to the swimming pool together on Saturdays. Everyone in class likes him.", q: "Where is Peter from?", options: ["USA", "Australia", "England"], a: "Australia", lesson: "Nghe danh từ chỉ quốc gia: 'Australia'." },
+            { type: "fill_blank", script: "My school uniform is very nice. I wear a white shirt and blue trousers. My school logo is on the left side of the shirt. On Mondays, I also have to wear a red tie. I always keep my uniform clean. It makes me feel proud of my school.", q: "On Mondays, the student wears a red ___.", a: "tie", lesson: "Nghe danh từ trang phục: 'red tie' (cà vạt đỏ)." },
+            { type: "multiple_choice", script: "We are having a class party today. It is the end of the semester. Everyone brings some food or drinks. I bring some orange juice. My friend, Lan, brings some cupcakes. We listen to music and dance together. Our teacher is also very happy. We take many photos to keep memories.", q: "What does the speaker bring to the party?", options: ["cupcakes", "orange juice", "pizza"], a: "orange juice", lesson: "Nghe danh từ đồ uống: 'orange juice'." },
+            { type: "multiple_choice", script: "Look at the garden behind our school. There are many colorful flowers. Our class has a small area to plant vegetables. We grow carrots and cabbages. Every Friday, we water the plants and pull out weeds. It is hard work but we enjoy it. We like seeing the plants grow.", q: "What vegetables do they grow?", options: ["potatoes and onions", "carrots and cabbages", "tomatoes and beans"], a: "carrots and cabbages", lesson: "Nghe danh từ rau củ: 'carrots and cabbages'." },
+            { type: "fill_blank", script: "I usually go to school by bus. The bus arrives at my house at 6:45 am. I meet my friend, An, on the bus. We talk about the lessons or the games we play. The bus is very crowded in the morning. It takes twenty minutes to get to school. I never go to school late.", q: "It takes ___ minutes to get to school.", a: "twenty", lesson: "Nghe số lượng thời gian: 'twenty minutes' = 20 phút." },
+            { type: "multiple_choice", script: "Our school has an IT room. It has forty computers. We learn how to use the internet and type documents. My teacher, Mr. Quang, is very good at technology. He teaches us how to make simple presentations. I like this class because it is very useful. I want to have a computer at home.", q: "How many computers are there in the IT room?", options: ["30", "40", "50"], a: "40", lesson: "Nghe số đếm: 'forty' = 40." },
+            { type: "multiple_choice", script: "Tomorrow is Saturday. I don't go to school. I am going to the zoo with my classmates. We want to see the lions and monkeys. We will go there by school bus. My mother prepares some sandwiches for my lunch. I am very excited. I hope the weather will be fine.", q: "Who is the speaker going to the zoo with?", options: ["family", "classmates", "teachers"], a: "classmates", lesson: "Nghe đối tượng đồng hành: 'with my classmates' (bạn cùng lớp)." },
+            { type: "fill_blank", script: "I have a big backpack for school. It is blue and has many pockets. I put my books in the big pocket. I put my pencil case and my lunch box in the small pockets. There is a place for my water bottle on the side. My parents bought it for me on my birthday.", q: "The backpack is ___ and has many pockets.", a: "blue", lesson: "Nghe tính từ chỉ màu sắc: 'blue'." },
+            { type: "multiple_choice", script: "My school starts at 7:30 am. We have four lessons in the morning. After that, we have lunch in the school canteen. I usually have rice with fish and vegetables. After lunch, I take a short nap for thirty minutes. In the afternoon, we have two more lessons. I go home at 4:30 pm.", q: "How many lessons do they have in the morning?", options: ["2", "4", "6"], a: "4", lesson: "Nghe số lượng: 'four lessons'." },
+            { type: "multiple_choice", script: "Today, we have a football match against Class 6B. I am the goalkeeper for our team. My friends are very fast and strong. Many students come to watch and cheer for us. The match is very exciting. In the end, our team wins. We are very happy and celebrate together.", q: "What position does the speaker play?", options: ["striker", "goalkeeper", "defender"], a: "goalkeeper", lesson: "Nghe từ khóa vị trí: 'goalkeeper' (thủ môn)." },
+            { type: "fill_blank", script: "My favorite subject is Geography. I like learning about different countries and mountains. We use a big map in our class. Our teacher tells us many interesting stories about the world. I want to travel to many places in the future. Geography is very fun for me.", q: "The student's favorite subject is ___.", a: "Geography", lesson: "Nghe danh từ môn học: 'Geography' (Địa lý)." },
+            { type: "multiple_choice", script: "I have a friend named Minh. He is very good at playing the violin. He practices every evening for one hour. He wants to be a famous musician. Sometimes, he plays for us in the classroom. We all enjoy his music. He is a very talented boy.", q: "What instrument does Minh play?", options: ["piano", "guitar", "violin"], a: "violin", lesson: "Nghe danh từ nhạc cụ: 'violin'." },
+            { type: "multiple_choice", script: "Look at the school gate. There are many parents waiting for their children. It is 4:30 pm now. Some students go home by bike. Some students walk with their friends. I wait for my father. He always picks me up after work. We go home together.", q: "What time is it in the script?", options: ["4:00 pm", "4:30 pm", "5:00 pm"], a: "4:30 pm", lesson: "Nghe thông tin thời gian: '4:30 pm'." },
+            { type: "fill_blank", script: "We have a science lab in our school. We wear white coats when we go there. We do many experiments with water and air. My teacher, Mrs. Yen, explains everything very clearly. We must follow the safety rules. It is my favorite lesson of the week.", q: "The students wear white ___ in the science lab.", a: "coats", lesson: "Nghe danh từ trang phục bảo hộ: 'white coats' (áo choàng trắng)." },
+            { type: "multiple_choice", script: "Our class has a new bookshelf. We bring our old books to share with others. I bring two comic books. My friend, Lan, brings a storybook about animals. We can read them during break time. It is a good way to share knowledge. We love our small library.", q: "How many comic books does the speaker bring?", options: ["one", "two", "three"], a: "two", lesson: "Nghe số lượng đồ vật: 'two comic books'." },
+            { type: "multiple_choice", script: "Today is a rainy day. We cannot play in the yard. We stay in the classroom during break time. Some students play board games. I read my favorite book. My teacher plays some soft music for us. It is quiet and peaceful. I like rainy days too.", q: "Why can't the students play in the yard?", options: ["It is too hot", "It is raining", "It is too cold"], a: "It is raining", lesson: "Nghe lý do (nguyên nhân): 'rainy day' = trời mưa." },
+            { type: "fill_blank", script: "I have a small notebook. I use it to write new English words. I also write down the homework for every day. My notebook is yellow and has a cat on the cover. It helps me remember everything. I always bring it to school.", q: "The notebook has a ___ on the cover.", a: "cat", lesson: "Nghe danh từ chỉ hình ảnh: 'cat' (con mèo)." },
+            { type: "multiple_choice", script: "We are learning about history today. We learn about the kings of Vietnam. Our teacher shows us many pictures of old citadels. It is very interesting to know about the past. I want to visit the Citadel in Hue one day. History is a great subject.", q: "What are they learning about in History class?", options: ["animals", "old citadels", "space"], a: "old citadels", lesson: "Nghe danh từ chủ đề: 'old citadels' (thành cổ)." },
+            { type: "multiple_choice", script: "My school has a fountain in the middle of the yard. It looks very beautiful. There are some small fish in the water. We like sitting near the fountain and talking. The water is very cool. It makes the school yard more peaceful.", q: "Are there fish in the fountain?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận thông tin: 'small fish in the water'." },
+            { type: "fill_blank", script: "Every Monday, we have a flag ceremony. All students and teachers gather in the yard. We sing the national anthem. After that, the principal talks about the plan for the week. We all wear our school uniforms. It is a very serious and proud moment.", q: "The principal talks about the ___ for the week.", a: "plan", lesson: "Nghe danh từ trừu tượng đơn giản: 'plan' (kế hoạch)." },
+            { type: "multiple_choice", script: "Excuse me, where is the cinema? Go straight on this street. Pass the toy store. Turn left at the bookstore. The cinema is next to the bookstore. It is a big red building. You cannot miss it. Thank you very much.", q: "Where is the cinema?", options: ["opposite the bookstore", "next to the bookstore", "behind the bookstore"], a: "next to the bookstore", lesson: "Nghe giới từ chỉ vị trí: 'next to' (bên cạnh)." },
+            { type: "multiple_choice", script: "How can I get to the supermarket? Go straight and cross the road. Turn right at the traffic lights. Walk for two minutes. The supermarket is on your left. It is between the bakery and the bank. It is very big. Have a nice day!", q: "What is the supermarket between?", options: ["the bakery and the bank", "the bank and the park", "the school and the bank"], a: "the bakery and the bank", lesson: "Nghe cấu trúc 'between A and B' (ở giữa A và B)." },
+            { type: "fill_blank", script: "I am looking for the post office. Go straight until you see the lake. Turn left at the lake. Go past the coffee shop. The post office is opposite the coffee shop. It is a small yellow house. It is very near here. You are welcome.", q: "The post office is a small ___ house.", a: "yellow", lesson: "Nghe tính từ chỉ màu sắc của địa điểm." },
+            { type: "multiple_choice", script: "Is there a park near here? Yes, there is. Go straight and turn right at the first corner. Walk past the bus station. The park is at the end of the street. It has many green trees. You can play football there. It is a beautiful park.", q: "Where should the listener turn right?", options: ["at the lake", "at the bus station", "at the first corner"], a: "at the first corner", lesson: "Nghe cụm từ chỉ vị trí rẽ: 'first corner' (góc đường đầu tiên)." },
+            { type: "multiple_choice", script: "Excuse me, where is the hospital? Go straight. Turn left at the supermarket. Go along the street for five minutes. The hospital is opposite the park. It is a very tall building. You can see it from here. It is very easy to find.", q: "How long does it take to walk along the street?", options: ["2 minutes", "5 minutes", "10 minutes"], a: "5 minutes", lesson: "Nghe thông tin thời gian/khoảng cách: 'five minutes'." },
+            { type: "fill_blank", script: "I want to go to the zoo. Can you help me? Go straight and turn left at the park. Walk past the flower shop. The zoo is at the end of the road. It is very large. There are many animals there. Have a good trip!", q: "The zoo is at the ___ of the road.", a: "end", lesson: "Nghe cụm từ chỉ vị trí: 'at the end of' (ở cuối của)." },
+            { type: "multiple_choice", script: "Where is the bus station? Go straight. Turn right at the library. The bus station is opposite the library. There are many blue buses there. You can take bus number ten. It goes to the city center. Good luck!", q: "What color are the buses?", options: ["red", "blue", "yellow"], a: "blue", lesson: "Nghe tính từ chỉ màu sắc của phương tiện." },
+            { type: "multiple_choice", script: "How do I get to the museum? Walk straight for three minutes. Turn left at the police station. Go past the stadium. The museum is next to the stadium. It is a very old building. It is open every day. You will like it.", q: "The museum is next to the ___.", options: ["police station", "stadium", "library"], a: "stadium", lesson: "Nghe danh từ chỉ địa điểm công cộng: 'stadium' (sân vận động)." },
+            { type: "fill_blank", script: "Excuse me, I am looking for the bakery. Turn right at the pharmacy. Walk straight. The bakery is on your right. It is between the cafe and the bookstore. It smells very good. They have great bread. Thank you!", q: "Turn ___ at the pharmacy.", a: "right", lesson: "Nghe động từ chỉ hướng rẽ: 'turn right'." },
+            { type: "multiple_choice", script: "Is the library far from here? No, it isn't. Turn left at the school gate. Walk straight. Cross the bridge. The library is on your left. It is a modern building. It has a lot of books. It is very quiet.", q: "Does the listener need to cross a bridge?", options: ["Yes", "No"], a: "Yes", lesson: "Nghe động từ hành động: 'cross the bridge' (băng qua cầu)." },
+            { type: "multiple_choice", script: "I am looking for the stadium. Go straight and turn right at the gym. Pass the swimming pool. The stadium is opposite the swimming pool. It is very big. You can see many people there. It is a great place for sports.", q: "Where is the stadium?", options: ["next to the gym", "opposite the swimming pool", "behind the gym"], a: "opposite the swimming pool", lesson: "Nghe giới từ đối diện: 'opposite'." },
+            { type: "fill_blank", script: "Where is the computer store? Go straight. Turn left at the electronics shop. Walk past the toy store. The computer store is on your right. It is next to the toy store. They sell many laptops. It is a cool store.", q: "The computer store is next to the ___ store.", a: "toy", lesson: "Nghe tên loại cửa hàng: 'toy store' (cửa hàng đồ chơi)." },
+            { type: "multiple_choice", script: "Excuse me, where is the bank? Go straight. Turn left at the traffic lights. Go past the museum. The bank is on the corner of the street. It is a white building. It is near the post office. You can find it easily.", q: "What color is the bank building?", options: ["white", "blue", "grey"], a: "white", lesson: "Nghe màu sắc tòa nhà." },
+            { type: "multiple_choice", script: "How can I get to the lake? Turn right at the park. Walk for ten minutes. You will see a big bridge. Cross the bridge. The lake is in front of you. It is very beautiful. You can sit there and relax.", q: "How long does it take to walk to the bridge?", options: ["5 minutes", "10 minutes", "15 minutes"], a: "10 minutes", lesson: "Nghe số đếm thời gian: 'ten minutes'." },
+            { type: "fill_blank", script: "I am looking for the coffee shop. Go straight. Turn left at the cinema. Walk past the bookstore. The coffee shop is between the bookstore and the pharmacy. It is a small and cozy shop. I like drinking tea there.", q: "The coffee shop is between the bookstore and the ___.", a: "pharmacy", lesson: "Nghe danh từ địa điểm: 'pharmacy' (hiệu thuốc)." },
+            { type: "multiple_choice", script: "Is there a gym near here? Yes, there is one on Green Street. Go straight and turn right. Walk past the stadium. The gym is next to the stadium. It is a new building. Many people go there to exercise. It is very modern.", q: "What street is the gym on?", options: ["Blue Street", "Green Street", "Red Street"], a: "Green Street", lesson: "Nghe tên đường: 'Green Street'." },
+            { type: "multiple_choice", script: "Excuse me, where is the art gallery? Walk straight. Turn left at the museum. Go along the road. The art gallery is opposite the museum. It has many beautiful paintings. It is very famous. You should visit it.", q: "Is the art gallery opposite the museum?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận vị trí: 'opposite the museum'." },
+            { type: "fill_blank", script: "How do I get to the train station? Go straight. Turn right at the bus station. Walk for two minutes. The train station is on your left. It is very large. There are many trains there. It is near the city center.", q: "Turn ___ at the bus station.", a: "right", lesson: "Nghe hướng rẽ rẽ." },
+            { type: "multiple_choice", script: "Where is the fruit market? Go straight. Turn left at the supermarket. Walk past the bakery. The fruit market is on your right. It has many fresh fruits. I like buying apples there. The prices are very good.", q: "What does the speaker like buying at the market?", options: ["oranges", "apples", "bananas"], a: "apples", lesson: "Nghe danh từ trái cây: 'apples'." },
+            { type: "multiple_choice", script: "Excuse me, where is the pet shop? Go straight. Turn right at the zoo. Walk for five minutes. The pet shop is next to the vet clinic. It is a small shop. You can see many cats and dogs there. It is very cute.", q: "Where is the pet shop?", options: ["next to the zoo", "next to the vet clinic", "opposite the zoo"], a: "next to the vet clinic", lesson: "Nghe cụm danh từ: 'vet clinic' (phòng khám thú y)." },
+            { type: "fill_blank", script: "I am looking for the music store. Walk straight. Turn left at the cinema. Go past the guitar shop. The music store is on your left. It is a big store. They sell many CDs and instruments. It is a great place for music lovers.", q: "Turn ___ at the cinema.", a: "left", lesson: "Nghe hướng rẽ." },
+            { type: "multiple_choice", script: "How can I get to the library? Turn right at the school. Walk for three minutes. Cross the street. The library is opposite the park. It is a quiet place. You can read many books there. It is open until 8 pm.", q: "When does the library close?", options: ["6 pm", "7 pm", "8 pm"], a: "8 pm", lesson: "Nghe thời gian đóng cửa: 'until 8 pm'." },
+            { type: "multiple_choice", script: "Is there a toy store near here? Yes, go straight. Turn left at the bookstore. Walk past the candy shop. The toy store is on your right. It has many dolls and cars. My brother loves this store. It is very colorful.", q: "What does the toy store have?", options: ["books and pens", "dolls and cars", "candy and fruit"], a: "dolls and cars", lesson: "Nghe danh từ đồ vật." },
+            { type: "fill_blank", script: "Excuse me, where is the pharmacy? Go straight. Turn right at the hospital. Walk past the doctor's office. The pharmacy is on your left. It is next to the doctor's office. It is a very clean shop. Thank you!", q: "The pharmacy is next to the ___'s office.", a: "doctor", lesson: "Nghe danh từ sở hữu: 'doctor's office'." },
+            { type: "multiple_choice", script: "Where is the clothing store? Walk straight. Turn left at the shoe store. Go along the street. The clothing store is between the shoe store and the hat shop. They have many beautiful dresses. I want to buy one.", q: "What does the speaker want to buy?", options: ["a hat", "a dress", "shoes"], a: "a dress", lesson: "Nghe danh từ trang phục: 'dress'." },
+            { type: "multiple_choice", script: "How do I get to the playground? Go straight. Turn right at the primary school. Walk past the garden. The playground is at the end of the road. It has many slides and swings. Children love playing there. It is very fun.", q: "What does the playground have?", options: ["books", "slides and swings", "computers"], a: "slides and swings", lesson: "Nghe danh từ khu vui chơi: 'slides and swings' (cầu trượt và xích đu)." },
+            { type: "fill_blank", script: "Excuse me, I am looking for the history museum. Turn left at the city hall. Walk straight for five minutes. Cross the road. The museum is on your right. It is a very old building. It has many interesting things. Good luck!", q: "The museum is an old ___.", a: "building", lesson: "Nghe danh từ chỉ công trình: 'building'." },
+            { type: "multiple_choice", script: "Is the post office near the bank? Yes, it is. Go straight. Turn right at the bank. The post office is next to the bank. It is a small building. You can send letters there. It is very convenient.", q: "Where is the post office?", options: ["next to the bank", "opposite the bank", "behind the bank"], a: "next to the bank", lesson: "Xác nhận giới từ vị trí: 'next to'." },
+            { type: "multiple_choice", script: "How can I get to the sports center? Walk straight. Turn left at the stadium. Go past the gym. The sports center is opposite the gym. It is very large. You can play many sports there. It is a modern place.", q: "Is the sports center opposite the gym?", options: ["Yes", "No"], a: "Yes", lesson: "Xác nhận vị trí." },
+            { type: "fill_blank", script: "Where is the candy shop? Go straight. Turn right at the toy store. Walk past the bakery. The candy shop is on your left. It has many sweet things. I love buying chocolate there. It is my favorite shop.", q: "I love buying ___ at the candy shop.", a: "chocolate", lesson: "Nghe danh từ đồ ăn: 'chocolate'." }
+          ],
+          hard: [
+            { type: "multiple_choice", script: "Attention students: the school trip has been postponed to next Friday due to bad weather.", q: "What happened to the school trip?", options: ["trip cancelled", "trip moved to next Friday", "trip on this Friday"], a: "trip moved to next Friday", lesson: "'Postponed' = hoãn lại. 'Due to bad weather' = do thời tiết xấu." },
+            { type: "multiple_choice", script: "I've worked here for 3 years. Before that, I was in Hanoi.", q: "How long has the speaker worked at the current job?", options: ["1 year", "3 years", "in Hanoi"], a: "3 years", lesson: "'Have worked for 3 years' → Hiện tại hoàn thành chỉ khoảng thời gian: 3 năm." },
+            { type: "fill_blank", script: "She said she would be there at 8.", q: "Complete the reported speech: She said she ___ be there at 8.", a: "would", lesson: "Câu tường thuật (Reported Speech): will → would khi tường thuật lại." },
+          ]
+        }
+      }
+    };
+
+    /* ═══════════════════════════════════════════════
+       STATE
+    ═══════════════════════════════════════════════ */
+    let currentTopic = null, selectedDiff = null, selectedCount = 5;
+    let questions = [], currentQ = 0, score = 0, answers = [];
+    let selectedOpt = null, reorderPlaced = [], reorderWords = [];
+
+    const TYPE_LBL = { multiple_choice: 'Trắc nghiệm', fill_blank: 'Điền vào chỗ trống', reorder: 'Sắp xếp câu', error_correction: 'Sửa lỗi sai' };
+    const DIFF_LBL = { easy: '🟢 Dễ', medium: '🟡 Trung bình', hard: '🔴 Khó' };
+
+    /* ═══════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════ */
+    function showPage(id) {
+      // Dừng TTS khi chuyển trang
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+      // 1. Tìm tất cả các trang có class 'page'
+      const allPages = document.querySelectorAll('.page');
+
+      // 2. Duyệt qua từng trang để ẩn triệt để
+      allPages.forEach(p => {
+        p.classList.remove('active');
+        p.style.display = 'none'; // Ép ẩn hoàn toàn, không cho hiện mờ mờ
+      });
+
+      // 3. Hiển thị đúng trang thầy muốn
+      const pg = document.getElementById('page-' + id);
+      if (pg) {
+        pg.style.display = 'block'; // Hiện lại thẻ trước
+        // Dùng setTimeout nhẹ để animation fadeIn chạy mượt mà
+        setTimeout(() => {
+          pg.classList.add('active');
+        }, 10);
+        pg.scrollTop = 0; // Đưa cuộn trang về đầu cho chuyên nghiệp
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+       TOPICS
+    ═══════════════════════════════════════════════ */
+    function renderTopics() {
+      const g = document.getElementById('topic-grid');
+      g.innerHTML = '';
+      Object.entries(DATABASE).forEach(([key, d]) => {
+        const total = Object.values(d.levels).reduce((s, l) => s + l.length, 0);
+        const el = document.createElement('div');
+        el.className = 'topic-card glass';
+        el.innerHTML = `<div class="tc-icon">${d.icon}</div><div class="tc-name">${d.title}</div><div class="tc-count">${total} câu hỏi</div><div class="tc-arrow">→</div>`;
+        el.onclick = () => selectTopic(key);
+        g.appendChild(el);
+      });
+    }
+
+    function selectTopic(key) {
+      currentTopic = key;
+      const d = DATABASE[key];
+      document.getElementById('detail-card').innerHTML = `
+    <div class="detail-icon-wrap">${d.icon}</div>
+    <div class="dtitle">${d.title}</div>
+    <div class="theory-label">📝 Lý thuyết</div>
+    <div class="theory-box">${d.theory}</div>
+    <div class="action-btns">
+      <button class="btn-action btn-action-out" onclick="showLearn()"><span class="ai">📘</span>Học kiến thức</button>
+      <button class="btn-action btn-action-pri" onclick="showSetup()"><span class="ai">✏️</span>Luyện tập</button>
+    </div>`;
+      showPage('topic-detail');
+    }
+
+    /* ═══════════════════════════════════════════════
+       LEARN
+    ═══════════════════════════════════════════════ */
+    function showLearn() {
+      const d = DATABASE[currentTopic];
+      let h = `<div class="learn-card glass">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.1rem;">
+      <span style="font-size:2rem;">${d.icon}</span>
+      <div><div class="theory-label">CHỦ ĐỀ</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;">${d.title}</div></div>
+    </div>
+    <div class="theory-label">📝 Lý thuyết trọng tâm</div>
+    <div class="theory-box">${d.theory}</div>`;
+      Object.entries(d.levels).forEach(([lvl, qs]) => {
+        h += `<div class="level-heading">${DIFF_LBL[lvl]}</div>`;
+        qs.slice(0, 2).forEach(q => {
+          const qt = Array.isArray(q.q) ? q.q.join(' ') : q.q;
+          h += `<div class="learn-eg">
+        <div class="learn-eg-type">${TYPE_LBL[q.type] || q.type}</div>
+        <div class="learn-eg-q">${qt}</div>
+        <div class="learn-eg-a">→ ${q.a}</div>
+        <div class="lesson-box" style="margin-top:.6rem;">
+          <span class="li">💡</span><div class="lb"><span class="ll">Giải thích: </span>${q.lesson}</div>
+        </div>
+      </div>`;
+        });
+      });
+      h += '</div>';
+      document.getElementById('learn-content').innerHTML = h;
+      showPage('learn');
+    }
+
+    /* ═══════════════════════════════════════════════
+       SETUP
+    ═══════════════════════════════════════════════ */
+    function showSetup() {
+      selectedDiff = null; selectedCount = 5;
+      ['easy', 'medium', 'hard'].forEach(d => document.getElementById('btn-' + d).classList.remove('sel'));
+      [5, 10, 15, 20].forEach(n => document.getElementById('btn-' + n).classList.remove('sel'));
+      showPage('setup');
+    }
+    function selectDiff(d) {
+      selectedDiff = d;
+      ['easy', 'medium', 'hard'].forEach(x => document.getElementById('btn-' + x).classList.toggle('sel', x === d));
+    }
+    function selectCount(n) {
+      selectedCount = n;
+      [5, 10, 15, 20].forEach(x => document.getElementById('btn-' + x).classList.toggle('sel', x === n));
+    }
+
+    /* ═══════════════════════════════════════════════
+       EXERCISE
+    ═══════════════════════════════════════════════ */
+    function startExercise() {
+      if (!selectedDiff) { alert('Vui lòng chọn độ khó!'); return; }
+      const pool = DATABASE[currentTopic].levels[selectedDiff];
+      if (!pool || !pool.length) { alert('Chủ đề này chưa có câu hỏi ở độ khó này!'); return; }
+      questions = shuffle([...pool]).slice(0, Math.min(selectedCount, pool.length));
+      currentQ = 0; score = 0; answers = [];
+      isExamMode = false;
+      showPage('exercise');
+      renderQuestion();
+    }
+
+    function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    /* ═══════════════════════════════════════════════
+       WEB SPEECH API – TỰ ĐỘNG ĐỌC CÂU HỎI LISTENING
+    ═══════════════════════════════════════════════ */
+    let ttsUtterance = null;
+
+    function speakScript(text) {
+      if (!text || !window.speechSynthesis) return;
+      // Dừng bất kỳ giọng đọc đang chạy
+      window.speechSynthesis.cancel();
+      ttsUtterance = new SpeechSynthesisUtterance(text);
+      ttsUtterance.lang = 'en-US';
+      ttsUtterance.rate = 0.88;   // Tốc độ vừa phải để học sinh nghe rõ
+      ttsUtterance.pitch = 1.0;
+      ttsUtterance.volume = 1.0;
+      // Ưu tiên giọng nữ nếu có
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('female'))
+        || voices.find(v => v.lang.startsWith('en-US'))
+        || voices.find(v => v.lang.startsWith('en'));
+      if (preferred) ttsUtterance.voice = preferred;
+      window.speechSynthesis.speak(ttsUtterance);
+    }
+
+    // Hàm kiểm tra xem câu hỏi hiện tại có thuộc topic listening không
+    function isListeningQuestion(q) {
+      if (!q) return false;
+      // Câu hỏi có field script → là câu listening
+      return !!q.script;
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQ], total = questions.length;
+
+      // KIỂM TRA CHẾ ĐỘ THI ĐỂ HIỂN THỊ HEADER
+      if (isExamMode) {
+        // Nếu đang thi, lấy Icon từ chính câu hỏi đó (q._topic đã được gán lúc startExam)
+        const topicData = DATABASE[q._topic];
+        document.getElementById('ex-topic-lbl').textContent = `${topicData.icon} ${topicData.title}`;
+      } else {
+        // Nếu đang học bình thường
+        const d = DATABASE[currentTopic];
+        document.getElementById('ex-topic-lbl').textContent = `${d.icon} ${d.title}`;
+      }
+
+      document.getElementById('ex-prog-lbl').textContent = `Câu ${currentQ + 1} / ${total}`;
+      document.getElementById('prog-fill').style.width = ((currentQ / total) * 100) + '%';
+      document.getElementById('btn-submit').style.display = 'inline-flex';
+      document.getElementById('btn-next').style.display = 'none';
+      document.getElementById('feedback-box').innerHTML = '';
+
+      selectedOpt = null;
+      reorderPlaced = [];
+      reorderWords = [];
+
+      // Xác định nhãn độ khó (nếu chọn 'all' thì hiển thị theo từng câu)
+      const displayDiff = examSelectedDiff === 'all' ? (q.level || 'mixed') : examSelectedDiff;
+
+      let html = `<span class="q-type-tag">${TYPE_LBL[q.type]}</span>`;
+
+      // RENDER THEO TỪNG LOẠI CÂU HỎI
+      if (q.type === 'multiple_choice') {
+        html += `<div class="q-text">${q.q}</div><div class="mc-options">
+    ${q.options.map((opt, i) => `<button class="opt-btn" onclick="selOpt(this,'${opt.replace(/'/g, "\\'")}')">
+      <span class="opt-letter">${String.fromCharCode(65 + i)}</span>${opt}</button>`).join('')}</div>`;
+      }
+      else if (q.type === 'fill_blank') {
+        html += `<div class="q-text">${q.q}</div><input type="text" class="fill-input" id="fill-inp" placeholder="Nhập đáp án của bạn..." autocomplete="off"/>`;
+      }
+      else if (q.type === 'error_correction') {
+        const raw = Array.isArray(q.q) ? q.q.join(' ') : q.q;
+        // Highlight từ sai nếu có cấu trúc error_word
+        const hi = q.error_word ? raw.replace(new RegExp(`(${q.error_word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<span class="err-word">$1</span>') : raw;
+        html += `<div class="q-text" style="font-size:.88rem;color:var(--c-muted);margin-bottom:.4rem;">🔍 Tìm và sửa lỗi sai:</div>
+    <div class="ec-sentence">${hi}</div>
+    <input type="text" class="fill-input" id="err-inp" placeholder="Nhập dạng đúng của từ sai..." autocomplete="off"/>`;
+      }
+      else if (q.type === 'reorder') {
+        reorderWords = shuffle([...q.q]);
+        html += `<div class="q-text" style="font-size:.88rem;color:var(--c-muted);margin-bottom:.4rem;">📌 Sắp xếp thành câu đúng:</div>
+    <div class="reorder-hint">Click từng từ để xây dựng câu.</div>
+    <div class="drop-zone" id="dz"></div>
+    <div class="word-bank">${reorderWords.map((w, i) => `<span class="word-chip" id="wc-${i}" onclick="placeW('${w.replace(/'/g, "\\'")}',${i})">${w}</span>`).join('')}</div>`;
+      }
+
+      document.getElementById('q-container').innerHTML = html;
+
+      // ── TỰ ĐỘNG ĐỌC SCRIPT NẾU LÀ CÂU LISTENING ──
+      if (isListeningQuestion(q)) {
+        // Thêm nút Replay và trạng thái đang đọc vào trên cùng q-container
+        const ttsBar = document.createElement('div');
+        ttsBar.id = 'tts-bar';
+        ttsBar.style.cssText = 'display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;padding:.65rem 1rem;background:linear-gradient(135deg,rgba(99,82,180,.10),rgba(224,123,90,.07));border:1px solid rgba(99,82,180,.20);border-radius:var(--radius-sm);';
+        ttsBar.innerHTML = `
+          <span id="tts-icon" style="font-size:1.3rem;">🔊</span>
+          <span id="tts-label" style="flex:1;font-size:.83rem;font-weight:600;color:var(--c-accent);">Đang đọc đoạn hội thoại...</span>
+          <button onclick="speakScript(questions[currentQ].script)" style="padding:.35rem .9rem;border:1.5px solid rgba(99,82,180,.30);border-radius:50px;background:rgba(255,255,255,.75);font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;color:var(--c-accent);cursor:pointer;">🔁 Nghe lại</button>`;
+        document.getElementById('q-container').prepend(ttsBar);
+
+        // Đọc sau 600ms để trang render xong
+        setTimeout(() => {
+          speakScript(q.script);
+          // Cập nhật label sau khi đọc xong
+          if (ttsUtterance) {
+            ttsUtterance.onend = () => {
+              const lbl = document.getElementById('tts-label');
+              if (lbl) lbl.textContent = 'Đã đọc xong. Nhấn 🔁 để nghe lại.';
+            };
+          }
+        }, 600);
+      }
+    }
+
+    function selOpt(btn, val) {
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel'); selectedOpt = val;
+    }
+    function placeW(word, idx) {
+      const c = document.getElementById('wc-' + idx);
+      if (c && c.classList.contains('used')) return;
+      if (c) c.classList.add('used');
+      reorderPlaced.push({ word, idx }); renderDZ();
+    }
+    function renderDZ() {
+      const dz = document.getElementById('dz');
+      if (!dz) return;
+      dz.innerHTML = reorderPlaced.map((item, i) => `<span class="placed-chip" onclick="remW(${i})">${item.word} <span class="rem">×</span></span>`).join('');
+    }
+    function remW(i) {
+      const c = document.getElementById('wc-' + reorderPlaced[i].idx);
+      if (c) c.classList.remove('used');
+      reorderPlaced.splice(i, 1); renderDZ();
+    }
+
+    function getAns() {
+      const q = questions[currentQ];
+      if (q.type === 'multiple_choice') return selectedOpt || '';
+      if (q.type === 'fill_blank') return (document.getElementById('fill-inp')?.value || '').trim();
+      if (q.type === 'error_correction') return (document.getElementById('err-inp')?.value || '').trim();
+      if (q.type === 'reorder') return reorderPlaced.map(i => i.word).join(' ');
+      return '';
+    }
+    function chkAns(user, correct) {
+      // 1. Chuẩn hóa: Chữ thường, xóa khoảng trắng đầu cuối, biến nhiều dấu cách thành 1
+      let u = user.toLowerCase().trim().replace(/\s+/g, ' ');
+      let c = correct.toLowerCase().trim().replace(/\s+/g, ' ');
+
+      // 2. Xử lý dấu câu: Xóa tất cả khoảng trắng đứng TRƯỚC dấu . , ? !
+      // Việc này biến "it is sunny ?" thành "it is sunny?" để khớp với đáp án gốc
+      u = u.replace(/\s+(?=[.,?!])/g, "");
+      c = c.replace(/\s+(?=[.,?!])/g, "");
+
+      // 3. So sánh (có hỗ trợ nhiều đáp án cách nhau bằng dấu '/')
+      if (c.includes('/')) {
+        return c.split('/').some(a => u === a.trim().toLowerCase().replace(/\s+(?=[.,?!])/g, ""));
+      }
+
+      return u === c;
+    }
+
+    function submitAnswer() {
+      const q = questions[currentQ], ua = getAns();
+      if (!ua) { alert('Vui lòng nhập đáp án!'); return; }
+      const ok = chkAns(ua, q.a);
+      if (ok) score++;
+      answers.push({ q, userAns: ua, correct: ok });
+      document.getElementById('btn-submit').style.display = 'none';
+      document.getElementById('btn-next').style.display = 'inline-flex';
+      document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+      const fi = document.getElementById('fill-inp'); if (fi) fi.disabled = true;
+      const ei = document.getElementById('err-inp'); if (ei) ei.disabled = true;
+      document.querySelectorAll('.word-chip').forEach(c => c.style.pointerEvents = 'none');
+      document.querySelectorAll('.placed-chip').forEach(c => c.style.pointerEvents = 'none');
+      const fb = document.getElementById('feedback-box');
+      if (ok) {
+        fb.innerHTML = `<div class="feedback-wrap"><div class="fb-correct">
+      <span style="font-size:1.4rem;line-height:1;">✅</span>
+      <div><div class="fb-title" style="color:var(--c-success);">Chính xác! Làm tốt lắm!</div>
+      <div class="fb-ans">Đáp án đúng: <strong>${q.a}</strong></div></div></div></div>`;
+      } else {
+        fb.innerHTML = `<div class="feedback-wrap"><div class="fb-wrong">
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;">
+        <span style="font-size:1.4rem;">❌</span>
+        <div><div class="fb-title" style="color:var(--c-danger);">Chưa đúng rồi!</div>
+        <div class="fb-ans">Bạn trả lời: <strong style="color:var(--c-danger);">${ua}</strong></div>
+        <div class="fb-ans">Đáp án đúng: <strong style="color:var(--c-success);">${q.a}</strong></div></div>
+      </div>
+      <div class="lesson-box">
+        <span class="li">📚</span><div class="lb"><span class="ll">Bài học cho con: </span>${q.lesson}</div>
+      </div></div></div>`;
+      }
+    }
+
+    function nextQuestion() { currentQ++; if (currentQ >= questions.length) showResult(); else renderQuestion(); }
+
+    /* ═══════════════════════════════════════════════
+       RESULT
+    ═══════════════════════════════════════════════ */
+    function showResult() {
+      const total = questions.length, pct = Math.round((score / total) * 100);
+      const col = pct >= 80 ? '#16a34a' : pct >= 50 ? '#d97706' : '#dc2626';
+      const emoji = pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪';
+      const msg = pct >= 80 ? 'Xuất sắc! Con học rất giỏi!' : pct >= 50 ? 'Khá tốt! Tiếp tục cố gắng nhé!' : 'Cần ôn tập thêm! Đừng nản lòng!';
+      const wrong = total - score, deg = pct * 3.6, circ = 2 * Math.PI * 48;
+      const diffLabel = examSelectedDiff === 'all' ? '🌈 Tất cả độ khó' : (DIFF_LBL[examSelectedDiff] || DIFF_LBL[selectedDiff] || '');
+      const resultSubLabel = isExamMode
+        ? `${[...examSelectedTopics].map(k => DATABASE[k].icon + ' ' + DATABASE[k].title).join(' · ')} · ${diffLabel}`
+        : `${DATABASE[currentTopic].icon} ${DATABASE[currentTopic].title} · ${DIFF_LBL[selectedDiff]}`;
+      const againBtn = isExamMode
+        ? `<button class="btn-again" onclick="showExamSelect()">🔄 Thi lại</button>`
+        : `<button class="btn-again" onclick="startExercise()">🔄 Luyện lại</button>`;
+      const otherBtn = isExamMode
+        ? `<button class="btn-other" onclick="showPage('landing')">🏠 Trang chủ</button>`
+        : `<button class="btn-other" onclick="showPage('topics')">📖 Chủ đề khác</button>`;
+      let det = '';
+      answers.forEach((ans, i) => {
+        const { q, userAns, correct } = ans;
+        const qt = Array.isArray(q.q) ? q.q.join(' ') : q.q;
+        const topicInfo = isExamMode && q._topic ? `<span style="font-size:.62rem;color:var(--c-accent);font-weight:600;background:rgba(99,82,180,.1);padding:.15rem .5rem;border-radius:50px;margin-left:.2rem;">${DATABASE[q._topic].icon} ${DATABASE[q._topic].title}</span>` : '';
+        det += `<div class="detail-item ${correct ? 'ci' : 'wi'}">
+      <div class="di-head">
+        <span class="di-badge ${correct ? 'c' : 'w'}">${correct ? 'Đúng' : 'Sai'}</span>
+        <span class="di-type">${TYPE_LBL[q.type]}</span>
+        ${topicInfo}
+        <span class="di-num">Câu ${i + 1}</span>
+      </div>
+      <div class="di-q">${qt}</div>
+      <div class="di-ans">Bạn trả lời: <strong style="color:${correct ? 'var(--c-success)' : 'var(--c-danger)'};">${userAns || '(Bỏ trống)'}</strong></div>
+      ${!correct ? `<div class="di-ans">Đáp án đúng: <strong style="color:var(--c-success);">${q.a}</strong></div>
+      <div class="lesson-box" style="margin-top:.6rem;"><span class="li">📚</span><div class="lb"><span class="ll">Bài học cho con: </span>${q.lesson}</div></div>` : ''}
+    </div>`;
+      });
+      document.getElementById('result-content').innerHTML = `
+    <div class="result-hero glass">
+      <div style="font-size:2.5rem;margin-bottom:.5rem;">${emoji}</div>
+      <div class="theory-label" style="margin-bottom:.3rem;">${isExamMode ? 'KẾT QUẢ BÀI KIỂM TRA' : 'KẾT QUẢ BÀI LUYỆN TẬP'}</div>
+      <div style="font-size:.82rem;color:var(--c-muted);margin-bottom:1.4rem;">${resultSubLabel}</div>
+      <div class="score-ring">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="10"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="${col}" stroke-width="10"
+            stroke-dasharray="${(deg / 360) * circ} ${circ}" stroke-linecap="round"/>
+        </svg>
+        <div class="score-ring-inner">
+          <div class="score-num" style="color:${col};">${score}/${total}</div>
+          <div class="score-pct">${pct}%</div>
+        </div>
+      </div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-sub">${resultSubLabel}</div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num" style="color:var(--c-success);">${score}</div><div class="stat-lbl">Câu đúng</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--c-danger);">${wrong}</div><div class="stat-lbl">Câu sai</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--c-accent);">${total}</div><div class="stat-lbl">Tổng câu</div></div>
+      </div>
+      <div class="result-btns">
+        ${againBtn}
+        ${otherBtn}
+      </div>
+    </div>
+    ${wrong > 0 ? `<div class="detail-section glass"><div class="det-title">📋 Chi tiết bài làm</div>${det}</div>` : `
+    <div class="detail-section glass" style="text-align:center;">
+      <div style="font-size:2rem;margin-bottom:.5rem;">🏆</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--c-success);">Hoàn hảo! Đúng tất cả!</div>
+      <div style="font-size:.85rem;color:var(--c-muted);margin-top:.4rem;">Không có câu nào cần xem lại.</div>
+    </div>`}
+    <div class="detail-section glass" style="padding:1.2rem 1.5rem;">
+      <div class="det-title" style="font-size:.95rem;margin-bottom:.7rem;">📊 Tổng hợp</div>
+      ${answers.map((ans, i) => `
+        <div style="display:flex;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid rgba(99,82,180,.08);">
+          <span style="font-size:.8rem;color:var(--c-muted);font-weight:700;min-width:24px;">C${i + 1}</span>
+          <span style="flex:1;font-size:.82rem;color:var(--c-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${Array.isArray(ans.q.q) ? ans.q.q.join(' ') : ans.q.q}</span>
+          <span>${ans.correct ? '✅' : '❌'}</span>
+        </div>`).join('')}
+    </div>`;
+      showPage('result');
+    }
+
+    /* ═══════════════════════════════════════════════
+       EXAM (THI TỔNG HỢP)
+    ═══════════════════════════════════════════════ */
+    let examSelectedTopics = new Set();
+    let examSelectedDiff = null;
+    let examSelectedCount = 10;
+    let isExamMode = false;
+
+    function showExamSelect() {
+      examSelectedTopics = new Set();
+      examSelectedDiff = null;
+      examSelectedCount = 10;
+
+      const grid = document.getElementById('exam-topic-grid');
+      grid.innerHTML = '';
+
+      // Duyệt qua từng key trong DATABASE (tenses, conditionals, superlatives...)
+      for (const key in DATABASE) {
+        const topic = DATABASE[key];
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.id = 'etopic-' + key;
+        btn.style.cssText = 'flex:none;width:100%;justify-content:flex-start;gap:.5rem;padding:.6rem .85rem;';
+
+        // Hiển thị Icon và Title từ Database của thầy
+        btn.innerHTML = `<span>${topic.icon}</span><span style="text-align:left;font-size:.85rem;">${topic.title}</span>`;
+
+        btn.onclick = () => examToggleTopic(key, btn);
+        grid.appendChild(btn);
+      }
+
+      // Reset trạng thái các nút độ khó và số lượng (nếu có UI này)
+      showPage('exam-select');
+    }
+
+    function examToggleTopic(key, btn) {
+      if (examSelectedTopics.has(key)) {
+        examSelectedTopics.delete(key);
+        btn.classList.remove('sel');
+      } else {
+        examSelectedTopics.add(key);
+        btn.classList.add('sel');
+      }
+    }
+
+    function examSelectDiff(d) {
+      examSelectedDiff = d;
+      ['easy', 'medium', 'hard', 'all'].forEach(x => document.getElementById('ebtn-' + x)?.classList.toggle('sel', x === d));
+    }
+
+    function examSelectCount(n) {
+      examSelectedCount = n;
+      [5, 10, 15, 20, 30].forEach(x => document.getElementById('ebtn-' + x)?.classList.toggle('sel', x === n));
+    }
+
+    function startExam() {
+      if (examSelectedTopics.size === 0) {
+        alert('Vui lòng chọn ít nhất 1 điểm ngữ pháp!');
+        return;
+      }
+      if (!examSelectedDiff) {
+        alert('Vui lòng chọn độ khó!');
+        return;
+      }
+
+      let pool = [];
+
+      // Duyệt qua các key mà học sinh đã chọn (ví dụ: 'tenses', 'conditionals')
+      examSelectedTopics.forEach(key => {
+        const topicData = DATABASE[key];
+        if (!topicData) return;
+
+        if (examSelectedDiff === 'all') {
+          // Lấy tất cả câu hỏi từ mọi level (easy, medium, hard)
+          Object.values(topicData.levels).forEach(lvlQs => {
+            lvlQs.forEach(q => pool.push({ ...q, _topic: key }));
+          });
+        } else {
+          // Chỉ lấy câu hỏi ở độ khó đã chọn
+          const lvlQs = topicData.levels[examSelectedDiff] || [];
+          lvlQs.forEach(q => pool.push({ ...q, _topic: key }));
+        }
+      });
+
+      if (!pool.length) {
+        alert('Không có câu hỏi nào ở độ khó này cho các chủ đề đã chọn!');
+        return;
+      }
+
+      // Trộn câu hỏi và cắt lấy số lượng yêu cầu
+      questions = shuffle([...pool]).slice(0, Math.min(examSelectedCount, pool.length));
+      currentQ = 0;
+      score = 0;
+      answers = [];
+      isExamMode = true;
+
+      // Cập nhật nhãn hiển thị bài thi
+      const topicIcons = [...examSelectedTopics].map(k => DATABASE[k].icon).join(' ');
+      document.getElementById('ex-topic-lbl').textContent = `${topicIcons} Bài Kiểm Tra Tổng Hợp`;
+
+      showPage('exercise');
+      renderQuestion();
+    }
+
+    /* ── INIT ── */
+    renderTopics();
+
+    /* ═══════════════════════════════════════════════
+       STUDENT NAME & NAVIGATION GUARDS
+    ═══════════════════════════════════════════════ */
+
+    // Lấy tên học sinh từ ô input (đã được lưu trong sessionStorage)
+    function getStudentName() {
+      return document.getElementById('student-name-input')?.value?.trim() || '';
+    }
+
+    // Kiểm tra tên trước khi cho vào bài
+    function requireName() {
+      const name = getStudentName();
+      if (!name) {
+        // Hiện thông báo và focus vào ô nhập tên
+        const inp = document.getElementById('student-name-input');
+        inp.style.borderColor = 'var(--c-danger)';
+        inp.style.boxShadow = '0 0 0 3px rgba(220,38,38,.18)';
+        inp.placeholder = '⚠️ Bạn phải nhập tên trước!';
+        inp.focus();
+        setTimeout(() => {
+          inp.style.borderColor = '';
+          inp.style.boxShadow = '';
+          inp.placeholder = 'Nhập tên của bạn vào đây...';
+        }, 2500);
+        return false;
+      }
+      return true;
+    }
+
+    // Wrapper bọc showPage('topics') — kiểm tra tên trước
+    function goToTopics() {
+      if (!requireName()) return;
+      showPage('topics');
+    }
+
+    // Wrapper bọc showExamSelect() — kiểm tra tên trước
+    function goToExam() {
+      if (!requireName()) return;
+      showExamSelect();
+    }
+
+    /* ═══════════════════════════════════════════════
+       LỊCH SỬ LÀM BÀI - V3 (Google Sheets + LocalStorage)
+    ═══════════════════════════════════════════════ */
+    const LS_KEY = 'english_test_history_v2';
+
+    // Bộ nhớ tạm cho dữ liệu đã fetch (tránh gọi lại mỗi lần mở modal)
+    let _sheetsCache = null;
+    let _sheetsCacheTime = 0;
+    const CACHE_TTL_MS = 60 * 1000; // cache 60 giây
+
+    // ─── Lưu bài làm đầy đủ (LocalStorage + chuẩn bị cho Sheets) ───
+    function saveToLocalHistory() {
+      const studentName = getStudentName();
+      if (!studentName) return;
+
+      let history = [];
+      try { history = JSON.parse(localStorage.getItem(LS_KEY)) || []; } catch (e) { history = []; }
+
+      const lessonName = isExamMode
+        ? `Kiểm tra tổng hợp (${[...examSelectedTopics].map(k => DATABASE[k].title).join(', ')})`
+        : `${DATABASE[currentTopic]?.title || 'Luyện tập'} - ${DIFF_LBL[selectedDiff] || ''}`;
+
+      const record = {
+        id: 'hist_' + Date.now(),
+        date: new Date().toLocaleString('vi-VN'),
+        timestamp: Date.now(),
+        studentName: studentName,
+        lessonName: lessonName,
+        score: score,
+        total: questions.length,
+        pct: Math.round((score / questions.length) * 100),
+        isExamMode: isExamMode,
+        answers: answers.map(ans => ({
+          q: {
+            type: ans.q.type,
+            q: ans.q.q,
+            a: ans.q.a,
+            lesson: ans.q.lesson || '',
+            options: ans.q.options || null,
+            error_word: ans.q.error_word || null
+          },
+          userAns: ans.userAns || '',
+          correct: ans.correct
+        }))
+      };
+
+      history.unshift(record);
+      if (history.length > 50) history = history.slice(0, 50);
+      localStorage.setItem(LS_KEY, JSON.stringify(history));
+
+      // Xóa cache để lần mở modal tiếp theo sẽ fetch lại dữ liệu mới
+      _sheetsCache = null;
+    }
+
+    // ─── Fetch dữ liệu từ Google Sheets (GET) ───
+    async function fetchHistoryFromSheets() {
+      // Dùng cache nếu còn tươi
+      if (_sheetsCache && (Date.now() - _sheetsCacheTime) < CACHE_TTL_MS) {
+        return _sheetsCache;
+      }
+
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'GET',
+        // redirect: 'follow' cần thiết cho Google Apps Script
+        redirect: 'follow'
+      });
+
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      const data = await response.json();
+
+      // Server trả về { status: 'success', records: [...] }
+      if (data.status !== 'success') throw new Error(data.message || 'Server trả lỗi');
+
+      // Parse cột recordJSON ngược thành object
+      const records = (data.records || []).map(row => {
+        try {
+          // Kiểm tra xem recordJSON có dữ liệu không
+          if (row.recordJSON && row.recordJSON.trim() !== "") {
+            const parsed = JSON.parse(row.recordJSON);
+
+            // Đảm bảo dữ liệu sau khi parse có cấu trúc đúng
+            return {
+              ...parsed,
+              // Ưu tiên lấy date từ cột date của Sheets nếu trong JSON không có
+              date: parsed.date || row.date || '',
+              studentName: parsed.studentName || row.studentName || 'Ẩn danh'
+            };
+          }
+          throw new Error("Không có dữ liệu JSON");
+        } catch (e) {
+          console.warn("Dòng này không có dữ liệu Dashboard chi tiết:", row);
+          // Dự phòng: Dựng lại object từ các cột lẻ nếu không có JSON
+          return {
+            id: row.testID || ('row_' + Date.now()),
+            date: row.date || '',
+            timestamp: 0,
+            studentName: row.studentName || 'Ẩn danh',
+            lessonName: row.lessonName || '',
+            score: Number(row.score) || 0,
+            total: Number(row.total) || 0,
+            pct: Number(row.pct) || 0,
+            answers: [] // Chấp nhận trống nếu dòng này trên Sheets không có JSON
+          };
+        }
+      });
+
+      _sheetsCache = records;
+      _sheetsCacheTime = Date.now();
+      return records;
+    }
+
+    // ─── Render danh sách lịch sử (nhận dữ liệu từ tham số hoặc localStorage) ───
+    function renderHistoryList(historyData, filterName = '') {
+      const container = document.getElementById('history-list');
+      let history = historyData || [];
+
+      // Lọc theo tên nếu có
+      if (filterName.trim()) {
+        const kw = filterName.trim().toLowerCase();
+        history = history.filter(r => (r.studentName || '').toLowerCase().includes(kw));
+      }
+
+      if (history.length === 0) {
+        container.innerHTML = `
+          <div class="history-empty">
+            <div style="font-size:2.5rem;margin-bottom:1rem;">${filterName ? '🔍' : '📭'}</div>
+            <div>${filterName ? `Không tìm thấy bài làm của "<strong>${filterName}</strong>"` : 'Chưa có bài làm nào'}</div>
+            <div style="margin-top:0.5rem;font-size:0.85rem;color:#888;">
+              ${filterName ? 'Thử tìm tên khác hoặc xóa bộ lọc.' : 'Hoàn thành và nộp bài để lịch sử được lưu tự động'}
+            </div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = history.map((r, index) => {
+        const col = r.pct >= 80 ? '#16a34a' : r.pct >= 50 ? '#d97706' : '#dc2626';
+        const emoji = r.pct >= 80 ? '🏆' : r.pct >= 50 ? '👍' : '💪';
+        return `
+        <div class="history-item" onclick="viewHistoryDetailFromData(${index}, 'sheets')" style="cursor:pointer;"
+             data-idx="${index}">
+          <div class="history-icon">${emoji}</div>
+          <div class="history-info">
+            <div class="history-name">👤 ${r.studentName}</div>
+            <div class="history-lesson">📚 ${r.lessonName}</div>
+            <div class="history-date">🕐 ${r.date}</div>
+          </div>
+          <div class="history-score" style="color:${col};">
+            ${r.score}/${r.total}<br>
+            <span style="font-size:0.75rem;">${r.pct}%</span>
+          </div>
+        </div>`;
+      }).join('');
+
+      // Gán lại data vào DOM để viewHistoryDetailFromData đọc được
+      container._historyData = history;
+    }
+
+    // ─── Xem chi tiết bài làm (đọc từ DOM cache) ───
+    function viewHistoryDetailFromData(index, source) {
+      const container = document.getElementById('history-list');
+      const history = container._historyData || [];
+      const record = history[index];
+      if (!record) return;
+
+      let det = '';
+      (record.answers || []).forEach((ans, i) => {
+        const qt = Array.isArray(ans.q.q) ? ans.q.q.join(' ') : (ans.q.q || '');
+        det += `
+        <div class="detail-item ${ans.correct ? 'ci' : 'wi'}">
+          <div class="di-head">
+            <span class="di-badge ${ans.correct ? 'c' : 'w'}">${ans.correct ? 'Đúng' : 'Sai'}</span>
+            <span class="di-type">${TYPE_LBL[ans.q.type] || ans.q.type}</span>
+            <span class="di-num">Câu ${i + 1}</span>
+          </div>
+          <div class="di-q">${qt}</div>
+          <div class="di-ans">Bạn trả lời: <strong style="color:${ans.correct ? 'var(--c-success)' : 'var(--c-danger)'};">${ans.userAns || '(Bỏ trống)'}</strong></div>
+          ${!ans.correct ? `
+            <div class="di-ans">Đáp án đúng: <strong style="color:var(--c-success);">${ans.q.a}</strong></div>
+            ${ans.q.lesson ? `<div class="lesson-box"><span class="li">📚</span><div class="lb"><span class="ll">Bài học: </span>${ans.q.lesson}</div></div>` : ''}
+          ` : ''}
+        </div>`;
+      });
+
+      if (!det) {
+        det = `<div style="text-align:center;padding:2rem;color:var(--c-muted);">
+          <div style="font-size:2rem;margin-bottom:.5rem;">📄</div>
+          Chi tiết từng câu chưa có trong bản ghi này.
+        </div>`;
+      }
+
+      container.innerHTML = `
+        <div style="padding:1.2rem;">
+          <div style="margin-bottom:1.5rem;">
+            <button onclick="openHistoryModal()" style="font-size:0.9rem;padding:0.5rem 1rem;background:none;border:1.5px solid rgba(99,82,180,.28);border-radius:50px;cursor:pointer;color:var(--c-accent);font-weight:600;">
+              ← Quay lại danh sách
+            </button>
+          </div>
+          <h2 style="margin:0 0 0.5rem 0;">📋 Chi tiết bài làm</h2>
+          <p><strong>${record.studentName}</strong> • ${record.lessonName}</p>
+          <p style="color:#666;font-size:0.9rem;">${record.date} • ${record.score}/${record.total} (${record.pct}%)</p>
+          <div class="detail-section glass" style="margin-top:1.5rem;">${det}</div>
+        </div>`;
+    }
+
+    // ─── Mở modal lịch sử: ưu tiên kéo từ Sheets, fallback LocalStorage ───
+    async function openHistoryModal() {
+      const modal = document.getElementById('history-modal');
+      const container = document.getElementById('history-list');
+      const searchBox = document.getElementById('history-search');
+      if (searchBox) searchBox.value = '';
+      modal.classList.add('open');
+
+      // Hiển thị trạng thái loading
+      container.innerHTML = `
+        <div class="history-empty">
+          <div style="font-size:2.5rem;margin-bottom:1rem;animation:spin 1s linear infinite;display:inline-block;">⏳</div>
+          <div style="font-weight:600;color:var(--c-accent);">Đang tải dữ liệu từ Google Sheets...</div>
+          <div style="margin-top:0.5rem;font-size:0.85rem;color:#888;">Vui lòng chờ một chút</div>
+        </div>`;
+
+      try {
+        const sheetsData = await fetchHistoryFromSheets();
+        renderHistoryList(sheetsData);
+      } catch (err) {
+        console.warn('Không lấy được từ Sheets, dùng LocalStorage:', err);
+        // Fallback: đọc LocalStorage
+        let localHistory = [];
+        try { localHistory = JSON.parse(localStorage.getItem(LS_KEY)) || []; } catch (e) { localHistory = []; }
+
+        // Hiện thông báo nhỏ rồi render dữ liệu local
+        container.innerHTML = `
+          <div style="display:flex;align-items:center;gap:.6rem;background:rgba(217,119,6,.1);border:1px solid rgba(217,119,6,.3);
+               border-radius:var(--radius-sm);padding:.7rem 1rem;margin-bottom:1rem;font-size:.82rem;color:#92400e;">
+            ⚠️ Không kết nối được Google Sheets. Đang hiển thị dữ liệu cục bộ.
+          </div>`;
+        const tmp = document.createElement('div');
+        container._historyData = localHistory;
+        renderHistoryList(localHistory);
+      }
+    }
+
+    // ─── Tìm kiếm theo tên học sinh ───
+    function filterHistoryByName(keyword) {
+      const container = document.getElementById('history-list');
+      const allData = container._historyData || [];
+      renderHistoryList(allData, keyword);
+      // Gán lại vì renderHistoryList tạo DOM mới và ghi đè _historyData với subset
+      // → cần giữ full data để filter lại
+      document.getElementById('history-list')._historyData = allData;
+    }
+
+    function closeHistoryModal(event) {
+      if (!event || event.target.id === 'history-modal') {
+        document.getElementById('history-modal').classList.remove('open');
+      }
+    }
+
+    function clearHistory() {
+      if (confirm('Xóa toàn bộ lịch sử cục bộ? (Dữ liệu trên Google Sheets không bị xóa)')) {
+        localStorage.removeItem(LS_KEY);
+        _sheetsCache = null;
+        openHistoryModal();
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+       GỬI DỮ LIỆU LÊN GOOGLE SHEETS
+    ═══════════════════════════════════════════════ */
+
+    // ⚠️ QUAN TRỌNG: Dán URL Web App của bạn vào đây sau khi triển khai Google Script
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyCGjFI1zW2EvuUreooCjpauBmcsWcX9q5vCLXqiJmO4Zfr76-uzmUTmUuYkGGW1p-W/exec';
+
+    async function sendDataToSheets() {
+      const studentName = getStudentName();
+
+      // Kiểm tra tên học sinh
+      if (!studentName) {
+        alert('⚠️ Không tìm thấy tên học sinh! Vui lòng quay lại trang chủ và nhập tên.');
+        return;
+      }
+
+      // Xác định tên bài học hiện tại
+      const lessonName = isExamMode
+        ? `Kiểm Tra Tổng Hợp (${[...examSelectedTopics].map(k => DATABASE[k].title).join(', ')})`
+        : `${DATABASE[currentTopic]?.title || 'Luyện tập'} - ${DIFF_LBL[selectedDiff] || ''}`;
+
+      // Tạo testID duy nhất bằng Timestamp
+      const testID = `TEST_${Date.now()}`;
+
+      // Thu thập mảng kết quả từng câu
+      const userAnswers = answers.map((ans, i) => ({
+        questionNo: i + 1,
+        questionText: Array.isArray(ans.q.q) ? ans.q.q.join(' ') : ans.q.q,
+        userAnswer: ans.userAns || '(Bỏ trống)',
+        correctAnswer: ans.q.a,
+        isCorrect: ans.correct
+      }));
+
+      // Chuẩn bị payload gửi lên server
+      const payload = {
+        studentName: studentName,
+        lessonName: lessonName,
+        testID: testID,
+        score: score,
+        total: questions.length,
+        pct: Math.round((score / questions.length) * 100),
+        date: new Date().toLocaleString('vi-VN'),
+        userAnswers: userAnswers,
+        // Toàn bộ record dưới dạng JSON string — để doGet() có thể trả về đầy đủ
+        recordJSON: JSON.stringify({
+          id: testID,
+          date: new Date().toLocaleString('vi-VN'),
+          timestamp: Date.now(),
+          studentName: studentName,
+          lessonName: lessonName,
+          score: score,
+          total: questions.length,
+          pct: Math.round((score / questions.length) * 100),
+          isExamMode: isExamMode,
+          answers: answers.map(ans => ({
+            q: {
+              type: ans.q.type,
+              q: ans.q.q,
+              a: ans.q.a,
+              lesson: ans.q.lesson || '',
+              options: ans.q.options || null,
+              error_word: ans.q.error_word || null
+            },
+            userAns: ans.userAns || '',
+            correct: ans.correct
+          }))
+        })
+      };
+
+      // ── Hiệu ứng Loading ──
+      const btn = document.getElementById('btn-send-sheets');
+      const statusEl = document.getElementById('sheets-status');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Đang gửi dữ liệu...';
+      statusEl.className = 'sheets-status loading';
+      statusEl.textContent = '🔄 Đang kết nối Google Sheets, vui lòng chờ...';
+
+      try {
+        // Gửi dữ liệu qua fetch() phương thức POST
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          // Google Script yêu cầu text/plain để tránh CORS preflight
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          // ── Thành công ──
+          btn.innerHTML = '✅ Đã nộp bài thành công!';
+          btn.style.background = 'linear-gradient(135deg, #16a34a, #15803d)';
+          statusEl.className = 'sheets-status success';
+          statusEl.textContent = `✅ Nộp bài thành công! Đã ghi ${userAnswers.length} dòng vào Google Sheets.`;
+
+          // Lưu vào LocalStorage sau khi nộp thành công
+          saveToLocalHistory(studentName, lessonName, score, questions.length);
+        } else {
+          throw new Error(result.message || 'Lỗi không xác định từ server');
+        }
+
+      } catch (err) {
+        // ── Xử lý lỗi ──
+        console.error('Lỗi khi gửi dữ liệu:', err);
+        btn.disabled = false;
+        btn.innerHTML = '🔄 Thử lại';
+        statusEl.className = 'sheets-status error';
+        statusEl.textContent = `❌ Lỗi: ${err.message}. Kiểm tra lại URL Web App và thử lại.`;
+      }
+    }
+
+    // Hiển thị tên học sinh trong phần nộp bài khi vào trang result
+    function updateSheetsBox() {
+      const name = getStudentName();
+      const label = document.getElementById('sheets-student-label');
+      const btn = document.getElementById('btn-send-sheets');
+      const statusEl = document.getElementById('sheets-status');
+      if (label) {
+        label.textContent = name
+          ? `Học sinh: ${name} — Nhấn để gửi kết quả lên Google Sheets cho thầy.`
+          : 'Vui lòng quay về trang chủ để nhập tên trước khi nộp bài.';
+      }
+      // Reset nút về trạng thái ban đầu mỗi lần vào trang kết quả mới
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '📤 Nộp bài lên Google Sheets';
+        btn.style.background = '';
+      }
+      if (statusEl) {
+        statusEl.className = 'sheets-status';
+        statusEl.textContent = '';
+      }
+    }
+
+    // Ghi đè showResult để gọi updateSheetsBox sau khi render
+    const _originalShowResult = showResult;
+    // Patch showPage để gọi updateSheetsBox khi vào trang result
+    const _originalShowPage = showPage;
+    showPage = function (id) {
+      _originalShowPage(id);
+      if (id === 'result') updateSheetsBox();
+    };
+  </script>
+</body>
+
+</html>
